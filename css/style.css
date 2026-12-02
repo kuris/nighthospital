@@ -331,6 +331,9 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
 .wb-strip { background: #dbeafe; color: #1e293b; padding: 8px; border-radius: 4px; border: 1px solid #60a5fa; }
 .wb-strip.suspect { border-color: #ef4444; background: #fee2e2; }
 .wb-hidden { margin-top: 5px; font-size: .76rem; color: #b91c1c; font-weight: 700; }
+.chart-box { display: flex; flex-direction: column; gap: 10px; }
+.chart-page-txt { min-height: 44px; line-height: 1.55; }
+.chart-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px dashed #b5ad96; }
 
 /* X-Ray & PACS & EMR & 증거 보드 */
 .med-empty { padding: 28px; text-align: center; background: var(--panel); border: 1px dashed var(--border); border-radius: 8px; }
