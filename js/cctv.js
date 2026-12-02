@@ -53,7 +53,7 @@ window.CCTV = (() => {
     $('#cctv-bright')?.addEventListener('input', e => {
       brightness = Number(e.target.value) || 100;
       const wrap = $('#cctv-img-wrap');
-      if (wrap) wrap.style.filter = `brightness(${brightness}%) contrast(112%)`;
+      if (wrap) wrap.style.filter = `brightness(${brightness}%) contrast(114%) saturate(75%) blur(1px)`;
     });
   }
 
@@ -126,7 +126,7 @@ window.CCTV = (() => {
 
     if (wrap) {
       wrap.classList.toggle('zoomed', zoomed);
-      wrap.style.filter = `brightness(${brightness}%) contrast(112%)`;
+      wrap.style.filter = `brightness(${brightness}%) contrast(114%) saturate(75%) blur(1px)`;
       wrap.innerHTML = svgFallback(cam);
       const im = new Image();
       im.onload = () => {
