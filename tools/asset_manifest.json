@@ -42,216 +42,216 @@
       "out": "assets/img/cctv/c_gate.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1000,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 의원 정문 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1100,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 의원 정문 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_c_wait",
       "out": "assets/img/cctv/c_wait.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1001,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 대기실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1101,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 대기실 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_c_corridor",
       "out": "assets/img/cctv/c_corridor.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1002,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 진료실 앞 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1102,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 진료실 앞 복도 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_g_er",
       "out": "assets/img/cctv/g_er.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1003,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 응급실 입구 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1103,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 응급실 입구 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_g_admin",
       "out": "assets/img/cctv/g_admin.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1004,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 원무과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1104,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 원무과 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_g_ward2",
       "out": "assets/img/cctv/g_ward2.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1005,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 2층 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1105,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 2층 병동 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_g_ward3",
       "out": "assets/img/cctv/g_ward3.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1006,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 3층 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1106,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 3층 병동 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_g_ward4",
       "out": "assets/img/cctv/g_ward4.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1007,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 4층 병동 (407호) in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1107,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 4층 병동 (407호) of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_g_xray",
       "out": "assets/img/cctv/g_xray.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1008,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 영상의학과 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1108,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 영상의학과 앞 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_g_elev",
       "out": "assets/img/cctv/g_elev.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1009,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 엘리베이터 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1109,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 엘리베이터 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_g_base",
       "out": "assets/img/cctv/g_base.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1010,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 지하 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1110,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 지하 복도 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_lobby",
       "out": "assets/img/cctv/u_lobby.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1011,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙 현관 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1111,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 중앙 현관 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_er",
       "out": "assets/img/cctv/u_er.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1012,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 응급실 입구 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1112,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 응급실 입구 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_admin",
       "out": "assets/img/cctv/u_admin.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1013,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙 원무과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1113,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 중앙 원무과 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_icu",
       "out": "assets/img/cctv/u_icu.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1014,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 중환자실 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1114,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 중환자실 복도 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_or",
       "out": "assets/img/cctv/u_or.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1015,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 수술실 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1115,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 수술실 앞 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_rad",
       "out": "assets/img/cctv/u_rad.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1016,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 영상의학과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1116,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 영상의학과 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_wardA",
       "out": "assets/img/cctv/u_wardA.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1017,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 일반 병동 A in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1117,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 일반 병동 A of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_wardB",
       "out": "assets/img/cctv/u_wardB.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1018,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 일반 병동 B in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1118,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 일반 병동 B of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_mis",
       "out": "assets/img/cctv/u_mis.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1019,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 의료정보실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1119,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 의료정보실 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_rec",
       "out": "assets/img/cctv/u_rec.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1020,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 의무기록실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1120,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 의무기록실 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_lab",
       "out": "assets/img/cctv/u_lab.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1021,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 연구동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1121,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 연구동 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_tunnel",
       "out": "assets/img/cctv/u_tunnel.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1022,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 지하 통로 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1122,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 지하 통로 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_morgue",
       "out": "assets/img/cctv/u_morgue.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1023,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 영안실 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1123,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 영안실 앞 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_stelev",
       "out": "assets/img/cctv/u_stelev.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1024,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 직원 전용 엘리베이터 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1124,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 직원 전용 엘리베이터 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_ctrl",
       "out": "assets/img/cctv/u_ctrl.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1025,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙관제실 외부 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1125,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 중앙관제실 외부 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "cctv_u_closed",
       "out": "assets/img/cctv/u_closed.jpg",
       "width": 512,
       "height": 384,
-      "seed": 1026,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 폐쇄된 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+      "seed": 1126,
+      "prompt": "Fixed high-angle analog CRT surveillance footage inside 폐쇄된 병동 of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     },
     {
       "id": "char_c_dir",

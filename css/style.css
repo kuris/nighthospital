@@ -372,15 +372,7 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
 /* CCTV */
 .cctv-shell { display: flex; flex-direction: column; gap: 8px; }
 .cctv-screen { position: relative; height: 300px; background: #020605; border: 2px solid #1f3d33; border-radius: 8px; overflow: hidden; }
-.cctv-screen::before {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 30%;
-  z-index: 2; pointer-events: none;
-  backdrop-filter: blur(11px);
-  -webkit-backdrop-filter: blur(11px);
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
-}
-.cctv-img-wrap { width: 100%; height: 100%; transition: transform .2s; filter: contrast(114%) saturate(75%) blur(1px); }
+.cctv-img-wrap { width: 100%; height: 100%; transition: transform .2s; filter: contrast(112%) saturate(78%) blur(0.4px); }
 .cctv-img-wrap.zoomed { transform: scale(1.35); }
 .cctv-img-wrap img, .cctv-img-wrap svg { width: 100%; height: 100%; object-fit: cover; }
 .cctv-hud { position: absolute; inset: 0; pointer-events: none; padding: 8px 12px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: .78rem; color: #86efac; text-shadow: 0 1px 2px #000; }

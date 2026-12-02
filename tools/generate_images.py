@@ -50,12 +50,16 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--prefix", default="")
+    ap.add_argument("--ids", default="")
     args = ap.parse_args()
 
     manifest = json.loads((ROOT / args.manifest).read_text(encoding="utf-8"))
     items = manifest.get("images", [])
     if args.prefix:
         items = [x for x in items if x["id"].startswith(args.prefix)]
+    if args.ids:
+        want = set(args.ids.split(","))
+        items = [x for x in items if x["id"] in want]
     done, skipped, failed = 0, 0, 0
     for item in items:
         if args.limit and done >= args.limit:

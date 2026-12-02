@@ -33,8 +33,8 @@ for idx, m in enumerate(re.finditer(r"id:\s*'([^']+)',\s*hospital:\s*'([^']+)',\
         "out": img,
         "width": 512,
         "height": 384,
-        "seed": 1000 + idx,
-        "prompt": f"Fixed high-angle analog CRT surveillance footage of {name} in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
+        "seed": 1100 + idx,
+        "prompt": f"Fixed high-angle analog CRT surveillance footage inside {name} of a 2004 Korean hospital at midnight, plain blank walls, empty hallway, greenish tint, low contrast, film grain, absolutely no signs, no boards, no text, no letters, no numbers."
     })
 
 # 80 characters
