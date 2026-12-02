@@ -67,15 +67,28 @@ for idx, (cid, hosp, name, age_kor, role, gender, age_grp) in enumerate(char_blo
 
 # 10 endings
 end_text = (ROOT / "data" / "endings.js").read_text(encoding="utf-8")
-for idx, m in enumerate(re.finditer(r"id:\s*'([^']+)'.*?title:\s*'([^']+)'", end_text)):
-    eid, title = m.groups()
+ENDING_SCENES = {
+    "end_safe_leave": "Empty Korean hospital lobby at dawn with warm morning sunlight streaming through glass doors",
+    "end_clinic_last": "Dark empty neighborhood clinic waiting room with a single chair under a flickering light",
+    "end_endless_shift": "Lonely 2004 hospital nursing desk at 3:59 AM under cold green fluorescent light",
+    "end_empty_ward": "Empty dark hospital ward room with an unmade bed and moonlight through blinds",
+    "end_new_inpatient": "Quiet hospital room bed looking toward a dimly lit hallway doorway",
+    "end_deleted_record": "Empty medical records archive room with open steel filing cabinets",
+    "end_missing_guard": "Empty security control room chair facing glowing green CRT monitors",
+    "end_three_secrets": "Dawn light over a quiet Korean hospital exterior gate with a folder of papers",
+    "end_all_home": "Peaceful empty hospital corridor at sunrise with open exit doors",
+    "end_true_discharge": "Bright early morning sunlight outside a Korean university hospital main entrance",
+}
+for idx, m in enumerate(re.finditer(r"id:\s*'([^']+)'", end_text)):
+    eid = m.group(1)
+    scene = ENDING_SCENES.get(eid, "Atmospheric 2004 Korean hospital corridor at dawn")
     images.append({
         "id": eid,
         "out": f"assets/img/endings/{eid}.jpg",
         "width": 768,
         "height": 432,
-        "seed": 3000 + idx,
-        "prompt": f"Atmospheric ending scene representing '{title}' in a 2004 Korean hospital at dawn, {BASE_STYLE}"
+        "seed": 8000 + idx,
+        "prompt": f"{scene}, no text, no signage, no letters, blank walls, {BASE_STYLE}"
     })
 
 manifest = {

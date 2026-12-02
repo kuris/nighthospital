@@ -43,7 +43,7 @@
       "width": 512,
       "height": 384,
       "seed": 1000,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 의원 정문 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 의원 정문 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_c_wait",
@@ -51,7 +51,7 @@
       "width": 512,
       "height": 384,
       "seed": 1001,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 대기실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 대기실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_c_corridor",
@@ -59,7 +59,7 @@
       "width": 512,
       "height": 384,
       "seed": 1002,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 진료실 앞 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 진료실 앞 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_g_er",
@@ -67,7 +67,7 @@
       "width": 512,
       "height": 384,
       "seed": 1003,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 응급실 입구 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 응급실 입구 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_g_admin",
@@ -75,7 +75,7 @@
       "width": 512,
       "height": 384,
       "seed": 1004,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 원무과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 원무과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_g_ward2",
@@ -83,7 +83,7 @@
       "width": 512,
       "height": 384,
       "seed": 1005,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 2층 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 2층 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_g_ward3",
@@ -91,7 +91,7 @@
       "width": 512,
       "height": 384,
       "seed": 1006,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 3층 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 3층 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_g_ward4",
@@ -99,7 +99,7 @@
       "width": 512,
       "height": 384,
       "seed": 1007,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 4층 병동 (407호) in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 4층 병동 (407호) in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_g_xray",
@@ -107,7 +107,7 @@
       "width": 512,
       "height": 384,
       "seed": 1008,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 영상의학과 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 영상의학과 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_g_elev",
@@ -115,7 +115,7 @@
       "width": 512,
       "height": 384,
       "seed": 1009,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 엘리베이터 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 엘리베이터 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_g_base",
@@ -123,7 +123,7 @@
       "width": 512,
       "height": 384,
       "seed": 1010,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 지하 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 지하 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_lobby",
@@ -131,7 +131,7 @@
       "width": 512,
       "height": 384,
       "seed": 1011,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙 현관 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙 현관 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_er",
@@ -139,7 +139,7 @@
       "width": 512,
       "height": 384,
       "seed": 1012,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 응급실 입구 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 응급실 입구 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_admin",
@@ -147,7 +147,7 @@
       "width": 512,
       "height": 384,
       "seed": 1013,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙 원무과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙 원무과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_icu",
@@ -155,7 +155,7 @@
       "width": 512,
       "height": 384,
       "seed": 1014,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 중환자실 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 중환자실 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_or",
@@ -163,7 +163,7 @@
       "width": 512,
       "height": 384,
       "seed": 1015,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 수술실 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 수술실 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_rad",
@@ -171,7 +171,7 @@
       "width": 512,
       "height": 384,
       "seed": 1016,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 영상의학과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 영상의학과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_wardA",
@@ -179,7 +179,7 @@
       "width": 512,
       "height": 384,
       "seed": 1017,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 일반 병동 A in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 일반 병동 A in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_wardB",
@@ -187,7 +187,7 @@
       "width": 512,
       "height": 384,
       "seed": 1018,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 일반 병동 B in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 일반 병동 B in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_mis",
@@ -195,7 +195,7 @@
       "width": 512,
       "height": 384,
       "seed": 1019,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 의료정보실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 의료정보실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_rec",
@@ -203,7 +203,7 @@
       "width": 512,
       "height": 384,
       "seed": 1020,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 의무기록실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 의무기록실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_lab",
@@ -211,7 +211,7 @@
       "width": 512,
       "height": 384,
       "seed": 1021,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 연구동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 연구동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_tunnel",
@@ -219,7 +219,7 @@
       "width": 512,
       "height": 384,
       "seed": 1022,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 지하 통로 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 지하 통로 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_morgue",
@@ -227,7 +227,7 @@
       "width": 512,
       "height": 384,
       "seed": 1023,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 영안실 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 영안실 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_stelev",
@@ -235,7 +235,7 @@
       "width": 512,
       "height": 384,
       "seed": 1024,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 직원 전용 엘리베이터 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 직원 전용 엘리베이터 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_ctrl",
@@ -243,7 +243,7 @@
       "width": 512,
       "height": 384,
       "seed": 1025,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙관제실 외부 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙관제실 외부 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "cctv_u_closed",
@@ -251,7 +251,7 @@
       "width": 512,
       "height": 384,
       "seed": 1026,
-      "prompt": "Fixed high-angle analog CRT surveillance footage of 폐쇄된 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 폐쇄된 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     },
     {
       "id": "char_c_dir",
@@ -898,80 +898,80 @@
       "out": "assets/img/endings/end_safe_leave.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3000,
-      "prompt": "Atmospheric ending scene representing '무사 퇴근' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8000,
+      "prompt": "Empty Korean hospital lobby at dawn with warm morning sunlight streaming through glass doors, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     },
     {
       "id": "end_clinic_last",
       "out": "assets/img/endings/end_clinic_last.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3001,
-      "prompt": "Atmospheric ending scene representing '의원의 마지막 환자' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8001,
+      "prompt": "Dark empty neighborhood clinic waiting room with a single chair under a flickering light, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     },
     {
       "id": "end_endless_shift",
       "out": "assets/img/endings/end_endless_shift.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3002,
-      "prompt": "Atmospheric ending scene representing '끝나지 않는 야간 근무' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8002,
+      "prompt": "Lonely 2004 hospital nursing desk at 3:59 AM under cold green fluorescent light, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     },
     {
       "id": "end_empty_ward",
       "out": "assets/img/endings/end_empty_ward.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3003,
-      "prompt": "Atmospheric ending scene representing '비어 있는 병실' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8003,
+      "prompt": "Empty dark hospital ward room with an unmade bed and moonlight through blinds, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     },
     {
       "id": "end_new_inpatient",
       "out": "assets/img/endings/end_new_inpatient.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3004,
-      "prompt": "Atmospheric ending scene representing '새로운 입원 환자' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8004,
+      "prompt": "Quiet hospital room bed looking toward a dimly lit hallway doorway, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     },
     {
       "id": "end_deleted_record",
       "out": "assets/img/endings/end_deleted_record.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3005,
-      "prompt": "Atmospheric ending scene representing '삭제된 기록' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8005,
+      "prompt": "Empty medical records archive room with open steel filing cabinets, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     },
     {
       "id": "end_missing_guard",
       "out": "assets/img/endings/end_missing_guard.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3006,
-      "prompt": "Atmospheric ending scene representing '사라진 당직자' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8006,
+      "prompt": "Empty security control room chair facing glowing green CRT monitors, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     },
     {
       "id": "end_three_secrets",
       "out": "assets/img/endings/end_three_secrets.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3007,
-      "prompt": "Atmospheric ending scene representing '세 병원의 비밀' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8007,
+      "prompt": "Dawn light over a quiet Korean hospital exterior gate with a folder of papers, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     },
     {
       "id": "end_all_home",
       "out": "assets/img/endings/end_all_home.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3008,
-      "prompt": "Atmospheric ending scene representing '모든 환자의 귀가' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8008,
+      "prompt": "Peaceful empty hospital corridor at sunrise with open exit doors, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     },
     {
       "id": "end_true_discharge",
       "out": "assets/img/endings/end_true_discharge.jpg",
       "width": 768,
       "height": 432,
-      "seed": 3009,
-      "prompt": "Atmospheric ending scene representing '진정한 퇴원' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+      "seed": 8009,
+      "prompt": "Bright early morning sunlight outside a Korean university hospital main entrance, no text, no signage, no letters, blank walls, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
     }
   ]
 }

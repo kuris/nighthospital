@@ -252,7 +252,7 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
 .scene::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   border-top: 2px solid rgba(167, 243, 208, 0.12);
-  background: repeating-linear-gradient(90deg, transparent 0, transparent 48%, rgba(16, 36, 40, 0.25) 49%, transparent 51%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
 }
 .portrait-wrap { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-end; }
 .portrait-wrap img, .portrait-svg { height: 96%; width: auto; object-fit: contain; pointer-events: none; }
