@@ -1,47 +1,65 @@
 {
-  "output_dir": "assets/audio/voice",
+  "project": "nighthospital",
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "language": "Korean",
+  "voices": {
+    "clinic_dir_m": {
+      "instruct": "Calm tired Korean male clinic director in his early 50s, steady measured phone voice.",
+      "seed": 2001
+    },
+    "nurse_f": {
+      "instruct": "Young Korean female hospital nurse in her late 20s, clear calm urgent tone.",
+      "seed": 2002
+    },
+    "pa_f": {
+      "instruct": "Clear Korean female hospital PA announcer in her 30s, formal calm broadcast tone.",
+      "seed": 2003
+    },
+    "eerie_whisper": {
+      "instruct": "Low eerie Korean whisper, quiet breathy unsettling cadence, slow midnight tone.",
+      "seed": 2004
+    },
+    "guardian_f": {
+      "instruct": "Korean woman in her 50s, flat repetitive hollow tone, slightly anxious phone voice.",
+      "seed": 2005
+    },
+    "staff_m": {
+      "instruct": "Korean male hospital IT staff in his late 30s, alert serious tone.",
+      "seed": 2006
+    },
+    "head_nurse_f": {
+      "instruct": "Mature warm Korean female head nurse in her late 30s, steady reassuring voice.",
+      "seed": 2007
+    }
+  },
   "clips": [
-    { "id": "ph_d1_1", "out": "clinic/ph_d1_1.mp3", "filter": "phone", "seed": 101,
-      "instruct": "50대 한국인 남성 의사, 피곤하지만 침착한 목소리",
+    { "id": "ph_d1_1", "voice": "clinic_dir_m", "fx": "phone", "out": "assets/audio/voice/clinic/ph_d1_1.mp3",
       "text": "오늘 첫 당직이죠? 혹시 접수번호 0번을 들고 오는 사람이 있으면 절대 진료실로 들여보내지 마세요." },
-    { "id": "ph_d2_1", "out": "clinic/ph_d2_1.mp3", "filter": "phone", "seed": 102,
-      "instruct": "낮고 메아리치는 기묘한 한국인 남성 속삭임",
+    { "id": "ph_d2_1", "voice": "eerie_whisper", "fx": "phone", "out": "assets/audio/voice/clinic/ph_d2_1.mp3",
       "text": "당직자... 문 좀 열어줘. 열세 번째 환자가 밖에서 기다리고 있어." },
-    { "id": "pa_d2_1", "out": "clinic/pa_d2_1.mp3", "filter": "pa_eerie", "seed": 103,
-      "instruct": "건조하고 차가운 한국어 안내 방송 여성 목소리",
+    { "id": "pa_d2_1", "voice": "pa_f", "fx": "pa_eerie", "out": "assets/audio/voice/clinic/pa_d2_1.mp3",
       "text": "마지막 열세 번째 환자분께서는 진료실로 들어오시기 바랍니다." },
-    { "id": "ph_d3_1", "out": "clinic/ph_d3_1.mp3", "filter": "phone", "seed": 104,
-      "instruct": "20대 후반 한국인 여성 간호사, 다급하지만 또렷한 목소리",
+    { "id": "ph_d3_1", "voice": "nurse_f", "fx": "phone", "out": "assets/audio/voice/clinic/ph_d3_1.mp3",
       "text": "당직자님, 저 집에 도착했어요! 혹시 의원 안에 저랑 똑같은 사람이 보이면 절대 문 열어주지 마세요." },
-    { "id": "ph_d4_1", "out": "general/ph_d4_1.mp3", "filter": "phone", "seed": 201,
-      "instruct": "20대 후반 한국인 여성 간호사, 긴장한 목소리",
+    { "id": "ph_d4_1", "voice": "nurse_f", "fx": "phone", "out": "assets/audio/voice/general/ph_d4_1.mp3",
       "text": "당직실이죠? 방금 사층 공실들에서 호출벨이 순서대로 울렸어요. 명부 먼저 확인해 주세요." },
-    { "id": "ph_d5_1", "out": "general/ph_d5_1.mp3", "filter": "phone", "seed": 202,
-      "instruct": "50대 한국인 여성 보호자, 감정 없이 반복하는 톤",
+    { "id": "ph_d5_1", "voice": "guardian_f", "fx": "phone", "out": "assets/audio/voice/general/ph_d5_1.mp3",
       "text": "407호 면회 왔는데 왜 문을 안 열어주시나요? 아까도 전화드렸잖아요." },
-    { "id": "pa_d6_1", "out": "general/pa_d6_1.mp3", "filter": "pa_eerie", "seed": 203,
-      "instruct": "오래된 테이프처럼 느리고 차분한 한국어 병원 안내 방송",
+    { "id": "pa_d6_1", "voice": "pa_f", "fx": "pa_eerie", "out": "assets/audio/voice/general/pa_d6_1.mp3",
       "text": "사백칠호 보호자께서는 지금 즉시 간호사실로 와 주시기 바랍니다." },
-    { "id": "ph_d7_1", "out": "general/ph_d7_1.mp3", "filter": "phone", "seed": 204,
-      "instruct": "30대 후반 한국인 남성 전산 담당자, 경계하는 목소리",
+    { "id": "ph_d7_1", "voice": "staff_m", "fx": "phone", "out": "assets/audio/voice/general/ph_d7_1.mp3",
       "text": "새벽 세 시마다 누군가 과거 입원 기록을 수정하고 있어요. 로그를 증거로 저장해 두세요." },
-    { "id": "ph_d9_1", "out": "university/ph_d9_1.mp3", "filter": "phone", "seed": 301,
-      "instruct": "20대 후반 한국인 여성 중환자실 간호사, 불안한 목소리",
+    { "id": "ph_d9_1", "voice": "nurse_f", "fx": "phone", "out": "assets/audio/voice/university/ph_d9_1.mp3",
       "text": "관제실이죠? 중앙 모니터에 없는 제삼중환자실 신호가 계속 잡혀요. 확인 부탁드립니다." },
-    { "id": "pa_d12_1", "out": "university/pa_d12_1.mp3", "filter": "pa_eerie", "seed": 302,
-      "instruct": "넓은 병원 복도에 울리는 차가운 안내 방송 여성 음성",
+    { "id": "pa_d12_1", "voice": "pa_f", "fx": "pa_eerie", "out": "assets/audio/voice/university/pa_d12_1.mp3",
       "text": "민석현 선생님, 제칠수술실로 즉시 올라와 주시기 바랍니다." },
-    { "id": "ph_d13_1", "out": "university/ph_d13_1.mp3", "filter": "phone", "seed": 303,
-      "instruct": "어둡고 낮게 속삭이는 기묘한 목소리",
+    { "id": "ph_d13_1", "voice": "eerie_whisper", "fx": "phone", "out": "assets/audio/voice/university/ph_d13_1.mp3",
       "text": "서랍이 열려 있어요. 당직자님, 명단 확인하러 내려오실래요?" },
-    { "id": "ph_d14_1", "out": "university/ph_d14_1.mp3", "filter": "phone", "seed": 304,
-      "instruct": "30대 후반 한국인 여성 수석간호사, 진지하고 따뜻한 목소리",
+    { "id": "ph_d14_1", "voice": "head_nurse_f", "fx": "phone", "out": "assets/audio/voice/university/ph_d14_1.mp3",
       "text": "당직자님, 1994년 백업 영상에 당신과 닮은 사람이 찍혀 있어요. 당황하지 말고 내일 밤까지 버텨 주세요." },
-    { "id": "ph_d15_1", "out": "university/ph_d15_1.mp3", "filter": "phone", "seed": 305,
-      "instruct": "차분하고 명확한 한국인 남성 목소리",
+    { "id": "ph_d15_1", "voice": "staff_m", "fx": "phone", "out": "assets/audio/voice/university/ph_d15_1.mp3",
       "text": "당직자님, 세 병원의 기록이 모두 연결되었습니다. 이제 마지막 퇴원 수속만 남았습니다." },
-    { "id": "pa_d15_1", "out": "university/pa_d15_1.mp3", "filter": "pa", "seed": 306,
-      "instruct": "평온하고 따뜻한 새벽 병원 안내 방송 여성 목소리",
+    { "id": "pa_d15_1", "voice": "pa_f", "fx": "pa", "out": "assets/audio/voice/university/pa_d15_1.mp3",
       "text": "당직자 선생님, 이제 모든 환자의 퇴원 수속이 완료되었습니다. 수고하셨습니다." }
   ]
 }

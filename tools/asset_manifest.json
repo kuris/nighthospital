@@ -1,0 +1,977 @@
+{
+  "project": "nighthospital",
+  "model": "z_image_turbo_1.0_q8p.ckpt",
+  "sampler": "UniPC Trailing",
+  "steps": 6,
+  "cfg": 1.0,
+  "images": [
+    {
+      "id": "bg_title",
+      "out": "assets/img/backgrounds/title.jpg",
+      "width": 1024,
+      "height": 576,
+      "seed": 11,
+      "prompt": "Empty 2004 Korean hospital nursing station at midnight, CRT monitor, paper charts, rain outside window, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "hosp_clinic",
+      "out": "assets/img/hospitals/clinic.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 12,
+      "prompt": "Small 2004 Korean neighborhood medical clinic reception desk at night, paper charts, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "hosp_general",
+      "out": "assets/img/hospitals/general.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 13,
+      "prompt": "2004 Korean general hospital ward corridor and nursing station at midnight, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "hosp_university",
+      "out": "assets/img/hospitals/university.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 14,
+      "prompt": "Large 2004 Korean university hospital central control room with CRT monitors at midnight, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "cctv_c_gate",
+      "out": "assets/img/cctv/c_gate.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1000,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 의원 정문 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_c_wait",
+      "out": "assets/img/cctv/c_wait.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1001,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 대기실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_c_corridor",
+      "out": "assets/img/cctv/c_corridor.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1002,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 진료실 앞 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_g_er",
+      "out": "assets/img/cctv/g_er.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1003,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 응급실 입구 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_g_admin",
+      "out": "assets/img/cctv/g_admin.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1004,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 원무과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_g_ward2",
+      "out": "assets/img/cctv/g_ward2.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1005,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 2층 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_g_ward3",
+      "out": "assets/img/cctv/g_ward3.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1006,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 3층 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_g_ward4",
+      "out": "assets/img/cctv/g_ward4.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1007,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 4층 병동 (407호) in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_g_xray",
+      "out": "assets/img/cctv/g_xray.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1008,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 영상의학과 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_g_elev",
+      "out": "assets/img/cctv/g_elev.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1009,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 엘리베이터 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_g_base",
+      "out": "assets/img/cctv/g_base.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1010,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 지하 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_lobby",
+      "out": "assets/img/cctv/u_lobby.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1011,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙 현관 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_er",
+      "out": "assets/img/cctv/u_er.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1012,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 응급실 입구 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_admin",
+      "out": "assets/img/cctv/u_admin.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1013,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙 원무과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_icu",
+      "out": "assets/img/cctv/u_icu.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1014,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 중환자실 복도 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_or",
+      "out": "assets/img/cctv/u_or.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1015,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 수술실 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_rad",
+      "out": "assets/img/cctv/u_rad.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1016,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 영상의학과 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_wardA",
+      "out": "assets/img/cctv/u_wardA.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1017,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 일반 병동 A in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_wardB",
+      "out": "assets/img/cctv/u_wardB.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1018,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 일반 병동 B in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_mis",
+      "out": "assets/img/cctv/u_mis.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1019,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 의료정보실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_rec",
+      "out": "assets/img/cctv/u_rec.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1020,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 의무기록실 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_lab",
+      "out": "assets/img/cctv/u_lab.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1021,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 연구동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_tunnel",
+      "out": "assets/img/cctv/u_tunnel.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1022,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 지하 통로 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_morgue",
+      "out": "assets/img/cctv/u_morgue.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1023,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 영안실 앞 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_stelev",
+      "out": "assets/img/cctv/u_stelev.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1024,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 직원 전용 엘리베이터 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_ctrl",
+      "out": "assets/img/cctv/u_ctrl.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1025,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 중앙관제실 외부 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "cctv_u_closed",
+      "out": "assets/img/cctv/u_closed.jpg",
+      "width": 512,
+      "height": 384,
+      "seed": 1026,
+      "prompt": "Fixed high-angle analog CRT surveillance footage of 폐쇄된 병동 in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    },
+    {
+      "id": "char_c_dir",
+      "out": "assets/img/portraits/c_dir.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2000,
+      "prompt": "Portrait of an adult Korean 의원 원장 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_nurse1",
+      "out": "assets/img/portraits/c_nurse1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2001,
+      "prompt": "Portrait of an adult Korean 야간 간호사 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_desk1",
+      "out": "assets/img/portraits/c_desk1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2002,
+      "prompt": "Portrait of an adult Korean 접수 직원 (20대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_reg1",
+      "out": "assets/img/portraits/c_reg1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2003,
+      "prompt": "Portrait of an adult Korean 단골 환자 (60대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_pat_f1",
+      "out": "assets/img/portraits/c_pat_f1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2004,
+      "prompt": "Portrait of an adult Korean 여성 환자 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_pat_m1",
+      "out": "assets/img/portraits/c_pat_m1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2005,
+      "prompt": "Portrait of an adult Korean 남성 환자 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_noname",
+      "out": "assets/img/portraits/c_noname.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2006,
+      "prompt": "Portrait of an adult Korean 이름 없는 환자 (30대 추정), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_oldchart",
+      "out": "assets/img/portraits/c_oldchart.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2007,
+      "prompt": "Portrait of an adult Korean 오래된 차트의 환자 (30대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_amnesia",
+      "out": "assets/img/portraits/c_amnesia.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2008,
+      "prompt": "Portrait of an adult Korean 기억을 잃은 환자 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_guard1",
+      "out": "assets/img/portraits/c_guard1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2009,
+      "prompt": "Portrait of an adult Korean 보호자 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_fac1",
+      "out": "assets/img/portraits/c_fac1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2010,
+      "prompt": "Portrait of an adult Korean 시설관리 직원 (40대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_unk1",
+      "out": "assets/img/portraits/c_unk1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2011,
+      "prompt": "Portrait of an adult Korean 정체불명 방문객 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_past1",
+      "out": "assets/img/portraits/c_past1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2012,
+      "prompt": "Portrait of an adult Korean 과거 환자 (40대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_ref1",
+      "out": "assets/img/portraits/c_ref1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2013,
+      "prompt": "Portrait of an adult Korean 타 병원 의뢰 환자 (20대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_c_nurse_stay",
+      "out": "assets/img/portraits/c_nurse_stay.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2014,
+      "prompt": "Portrait of an adult Korean 야간 잔류 간호사 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_er_doc",
+      "out": "assets/img/portraits/g_er_doc.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2015,
+      "prompt": "Portrait of an adult Korean 응급실 의사 (30대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_res_f",
+      "out": "assets/img/portraits/g_res_f.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2016,
+      "prompt": "Portrait of an adult Korean 여성 전공의 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_nurse1",
+      "out": "assets/img/portraits/g_nurse1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2017,
+      "prompt": "Portrait of an adult Korean 야간 근무 간호사 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_head_n",
+      "out": "assets/img/portraits/g_head_n.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2018,
+      "prompt": "Portrait of an adult Korean 수간호사 (40대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_rad1",
+      "out": "assets/img/portraits/g_rad1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2019,
+      "prompt": "Portrait of an adult Korean 영상의학과 직원 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_adm1",
+      "out": "assets/img/portraits/g_adm1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2020,
+      "prompt": "Portrait of an adult Korean 원무과 직원 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_pat_f1",
+      "out": "assets/img/portraits/g_pat_f1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2021,
+      "prompt": "Portrait of an adult Korean 여성 입원 환자 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_pat_m1",
+      "out": "assets/img/portraits/g_pat_m1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2022,
+      "prompt": "Portrait of an adult Korean 남성 입원 환자 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_guard_f",
+      "out": "assets/img/portraits/g_guard_f.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2023,
+      "prompt": "Portrait of an adult Korean 불안해하는 보호자 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_fac1",
+      "out": "assets/img/portraits/g_fac1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2024,
+      "prompt": "Portrait of an adult Korean 병동 관리 직원 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_disch",
+      "out": "assets/img/portraits/g_disch.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2025,
+      "prompt": "Portrait of an adult Korean 퇴원한 환자 (40대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_nodisch",
+      "out": "assets/img/portraits/g_nodisch.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2026,
+      "prompt": "Portrait of an adult Korean 퇴원 기록 없는 환자 (30대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_closed_p",
+      "out": "assets/img/portraits/g_closed_p.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2027,
+      "prompt": "Portrait of an adult Korean 폐쇄 병실 인물 (30대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_unk_med",
+      "out": "assets/img/portraits/g_unk_med.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2028,
+      "prompt": "Portrait of an adult Korean 미확인 의료진 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_re_pat",
+      "out": "assets/img/portraits/g_re_pat.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2029,
+      "prompt": "Portrait of an adult Korean 1차 의원 연계 환자 (40대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_n_m1",
+      "out": "assets/img/portraits/g_n_m1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2030,
+      "prompt": "Portrait of an adult Korean 남성 간호사 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_ocs_adm",
+      "out": "assets/img/portraits/g_ocs_adm.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2031,
+      "prompt": "Portrait of an adult Korean 전산 담당자 (30대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_lab_f",
+      "out": "assets/img/portraits/g_lab_f.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2032,
+      "prompt": "Portrait of an adult Korean 임상병리사 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_er_n",
+      "out": "assets/img/portraits/g_er_n.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2033,
+      "prompt": "Portrait of an adult Korean 응급실 간호사 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_doc_m2",
+      "out": "assets/img/portraits/g_doc_m2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2034,
+      "prompt": "Portrait of an adult Korean 내과 과장 (40대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_pat_m2",
+      "out": "assets/img/portraits/g_pat_m2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2035,
+      "prompt": "Portrait of an adult Korean 정형외과 환자 (40대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_pat_f2",
+      "out": "assets/img/portraits/g_pat_f2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2036,
+      "prompt": "Portrait of an adult Korean 산부인과 보호자 (30대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_ghost_n",
+      "out": "assets/img/portraits/g_ghost_n.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2037,
+      "prompt": "Portrait of an adult Korean 미등록 간호사 (30대 추정), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_base_st",
+      "out": "assets/img/portraits/g_base_st.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2038,
+      "prompt": "Portrait of an adult Korean 지하 복도 실종 직원 (30대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_g_dir",
+      "out": "assets/img/portraits/g_dir.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2039,
+      "prompt": "Portrait of an adult Korean 종합병원 부원장 (50대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_pres",
+      "out": "assets/img/portraits/u_pres.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2040,
+      "prompt": "Portrait of an adult Korean 의료원장 (60대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_hosp_d",
+      "out": "assets/img/portraits/u_hosp_d.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2041,
+      "prompt": "Portrait of an adult Korean 병원장 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_prof1",
+      "out": "assets/img/portraits/u_prof1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2042,
+      "prompt": "Portrait of an adult Korean 신경과 교수 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_prof2",
+      "out": "assets/img/portraits/u_prof2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2043,
+      "prompt": "Portrait of an adult Korean 영상의학과 교수 (40대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_icu_n1",
+      "out": "assets/img/portraits/u_icu_n1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2044,
+      "prompt": "Portrait of an adult Korean 중환자실 간호사 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_ctrl1",
+      "out": "assets/img/portraits/u_ctrl1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2045,
+      "prompt": "Portrait of an adult Korean 중앙관제실 팀장 (30대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_mis1",
+      "out": "assets/img/portraits/u_mis1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2046,
+      "prompt": "Portrait of an adult Korean 의료정보실 직원 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_rec1",
+      "out": "assets/img/portraits/u_rec1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2047,
+      "prompt": "Portrait of an adult Korean 의무기록 담당자 (30대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_morgue",
+      "out": "assets/img/portraits/u_morgue.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2048,
+      "prompt": "Portrait of an adult Korean 영안실 관리 직원 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_or1",
+      "out": "assets/img/portraits/u_or1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2049,
+      "prompt": "Portrait of an adult Korean 수술실 간호사 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_lab1",
+      "out": "assets/img/portraits/u_lab1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2050,
+      "prompt": "Portrait of an adult Korean 연구동 선임연구원 (30대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_res_m1",
+      "out": "assets/img/portraits/u_res_m1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2051,
+      "prompt": "Portrait of an adult Korean 내과 전공의 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_er_doc2",
+      "out": "assets/img/portraits/u_er_doc2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2052,
+      "prompt": "Portrait of an adult Korean 응급의료센터 전문의 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_adm_u",
+      "out": "assets/img/portraits/u_adm_u.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2053,
+      "prompt": "Portrait of an adult Korean 원무팀 주임 (30대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_pat_u1",
+      "out": "assets/img/portraits/u_pat_u1.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2054,
+      "prompt": "Portrait of an adult Korean 신비로운 여성 환자 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_pat_u2",
+      "out": "assets/img/portraits/u_pat_u2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2055,
+      "prompt": "Portrait of an adult Korean 신비로운 남성 환자 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_del_doc",
+      "out": "assets/img/portraits/u_del_doc.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2056,
+      "prompt": "Portrait of an adult Korean 삭제된 의사 (40대 추정), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_shift_n",
+      "out": "assets/img/portraits/u_shift_n.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2057,
+      "prompt": "Portrait of an adult Korean CCTV 속 간호사 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_rad_u",
+      "out": "assets/img/portraits/u_rad_u.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2058,
+      "prompt": "Portrait of an adult Korean 영상의학과 기사장 (40대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_guard_u",
+      "out": "assets/img/portraits/u_guard_u.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2059,
+      "prompt": "Portrait of an adult Korean 야간 보안 요원 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_pat_u3",
+      "out": "assets/img/portraits/u_pat_u3.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2060,
+      "prompt": "Portrait of an adult Korean 특실 보호자 (40대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_pat_u4",
+      "out": "assets/img/portraits/u_pat_u4.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2061,
+      "prompt": "Portrait of an adult Korean 일반 병동 A 환자 (30대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_pat_u5",
+      "out": "assets/img/portraits/u_pat_u5.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2062,
+      "prompt": "Portrait of an adult Korean 일반 병동 B 환자 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_n_u2",
+      "out": "assets/img/portraits/u_n_u2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2063,
+      "prompt": "Portrait of an adult Korean 수술실 회복실 간호사 (30대 초반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_n_u3",
+      "out": "assets/img/portraits/u_n_u3.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2064,
+      "prompt": "Portrait of an adult Korean 중환자실 남자 간호사 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_lab2",
+      "out": "assets/img/portraits/u_lab2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2065,
+      "prompt": "Portrait of an adult Korean 연구동 조교 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_fac_u",
+      "out": "assets/img/portraits/u_fac_u.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2066,
+      "prompt": "Portrait of an adult Korean 기계실 반장 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_adm_u2",
+      "out": "assets/img/portraits/u_adm_u2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2067,
+      "prompt": "Portrait of an adult Korean 원무팀 과장 (40대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_fake_id",
+      "out": "assets/img/portraits/u_fake_id.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2068,
+      "prompt": "Portrait of an adult Korean 얼굴이 바뀌는 직원 (30대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_past_p",
+      "out": "assets/img/portraits/u_past_p.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2069,
+      "prompt": "Portrait of an adult Korean 1994년 핵심 환자 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_doc_u3",
+      "out": "assets/img/portraits/u_doc_u3.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2070,
+      "prompt": "Portrait of an adult Korean 정신건강의학과 교수 (40대 중반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_nurse_u4",
+      "out": "assets/img/portraits/u_nurse_u4.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2071,
+      "prompt": "Portrait of an adult Korean 야간 당직 수석간호사 (30대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_pat_u6",
+      "out": "assets/img/portraits/u_pat_u6.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2072,
+      "prompt": "Portrait of an adult Korean 시간 역행 환자 (30대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_pat_u7",
+      "out": "assets/img/portraits/u_pat_u7.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2073,
+      "prompt": "Portrait of an adult Korean 응급실 이송 환자 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_pat_u8",
+      "out": "assets/img/portraits/u_pat_u8.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2074,
+      "prompt": "Portrait of an adult Korean 외과 입원 환자 (40대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_guard_u2",
+      "out": "assets/img/portraits/u_guard_u2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2075,
+      "prompt": "Portrait of an adult Korean 중환자실 보호자 (50대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_ctrl2",
+      "out": "assets/img/portraits/u_ctrl2.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2076,
+      "prompt": "Portrait of an adult Korean 관제실 야간 요원 (20대 후반), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_self_rec",
+      "out": "assets/img/portraits/u_self_rec.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2077,
+      "prompt": "Portrait of an adult Korean 명부 속 플레이어 (성인), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_final_rep",
+      "out": "assets/img/portraits/u_final_rep.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2078,
+      "prompt": "Portrait of an adult Korean 퇴원하지 못한 사람들 (30대 추정), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "char_u_dir_true",
+      "out": "assets/img/portraits/u_dir_true.jpg",
+      "width": 448,
+      "height": 600,
+      "seed": 2079,
+      "prompt": "Portrait of an adult Korean 1994년 진실의 증인 (70대), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_safe_leave",
+      "out": "assets/img/endings/end_safe_leave.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3000,
+      "prompt": "Atmospheric ending scene representing '무사 퇴근' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_clinic_last",
+      "out": "assets/img/endings/end_clinic_last.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3001,
+      "prompt": "Atmospheric ending scene representing '의원의 마지막 환자' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_endless_shift",
+      "out": "assets/img/endings/end_endless_shift.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3002,
+      "prompt": "Atmospheric ending scene representing '끝나지 않는 야간 근무' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_empty_ward",
+      "out": "assets/img/endings/end_empty_ward.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3003,
+      "prompt": "Atmospheric ending scene representing '비어 있는 병실' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_new_inpatient",
+      "out": "assets/img/endings/end_new_inpatient.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3004,
+      "prompt": "Atmospheric ending scene representing '새로운 입원 환자' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_deleted_record",
+      "out": "assets/img/endings/end_deleted_record.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3005,
+      "prompt": "Atmospheric ending scene representing '삭제된 기록' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_missing_guard",
+      "out": "assets/img/endings/end_missing_guard.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3006,
+      "prompt": "Atmospheric ending scene representing '사라진 당직자' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_three_secrets",
+      "out": "assets/img/endings/end_three_secrets.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3007,
+      "prompt": "Atmospheric ending scene representing '세 병원의 비밀' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_all_home",
+      "out": "assets/img/endings/end_all_home.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3008,
+      "prompt": "Atmospheric ending scene representing '모든 환자의 귀가' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    },
+    {
+      "id": "end_true_discharge",
+      "out": "assets/img/endings/end_true_discharge.jpg",
+      "width": 768,
+      "height": 432,
+      "seed": 3009,
+      "prompt": "Atmospheric ending scene representing '진정한 퇴원' in a 2004 Korean hospital at dawn, Photorealistic South Korean hospital in 2004, analog photography, old fluorescent lighting, subtle green and cyan color cast, restrained psychological horror, cinematic composition, original fictional."
+    }
+  ]
+}

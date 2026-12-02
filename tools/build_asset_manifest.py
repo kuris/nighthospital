@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""
+data/*.js에서 tools/asset_manifest.json을 자동 생성하는 스크립트
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE_STYLE = (
+    "Photorealistic South Korean hospital in 2004, analog photography, "
+    "old fluorescent lighting, subtle green and cyan color cast, "
+    "restrained psychological horror, cinematic composition, original fictional."
+)
+
+images = [
+    {"id": "bg_title", "out": "assets/img/backgrounds/title.jpg", "width": 1024, "height": 576, "seed": 11,
+     "prompt": f"Empty 2004 Korean hospital nursing station at midnight, CRT monitor, paper charts, rain outside window, {BASE_STYLE}"},
+    {"id": "hosp_clinic", "out": "assets/img/hospitals/clinic.jpg", "width": 768, "height": 432, "seed": 12,
+     "prompt": f"Small 2004 Korean neighborhood medical clinic reception desk at night, paper charts, {BASE_STYLE}"},
+    {"id": "hosp_general", "out": "assets/img/hospitals/general.jpg", "width": 768, "height": 432, "seed": 13,
+     "prompt": f"2004 Korean general hospital ward corridor and nursing station at midnight, {BASE_STYLE}"},
+    {"id": "hosp_university", "out": "assets/img/hospitals/university.jpg", "width": 768, "height": 432, "seed": 14,
+     "prompt": f"Large 2004 Korean university hospital central control room with CRT monitors at midnight, {BASE_STYLE}"},
+]
+
+# 27 CCTV channels
+hosp_text = (ROOT / "data" / "hospitals.js").read_text(encoding="utf-8")
+for idx, m in enumerate(re.finditer(r"id:\s*'([^']+)',\s*hospital:\s*'([^']+)',\s*code:\s*'([^']+)',\s*name:\s*'([^']+)',\s*img:\s*'([^']+)'", hosp_text)):
+    cid, hosp, code, name, img = m.groups()
+    images.append({
+        "id": f"cctv_{cid}",
+        "out": img,
+        "width": 512,
+        "height": 384,
+        "seed": 1000 + idx,
+        "prompt": f"Fixed high-angle analog CRT surveillance footage of {name} in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+    })
+
+# 80 characters
+char_text = (ROOT / "data" / "characters.js").read_text(encoding="utf-8")
+for idx, m in enumerate(re.finditer(r"id:\s*'([^']+)',\s*hospital:\s*'([^']+)',\s*name:\s*'([^']+)',\s*age:\s*'([^']+)',\s*role:\s*'([^']+)'", char_text)):
+    cid, hosp, name, age, role = m.groups()
+    images.append({
+        "id": f"char_{cid}",
+        "out": f"assets/img/portraits/{cid}.jpg",
+        "width": 448,
+        "height": 600,
+        "seed": 2000 + idx,
+        "prompt": f"Portrait of an adult Korean {role} ({age}), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, {BASE_STYLE}"
+    })
+
+# 10 endings
+end_text = (ROOT / "data" / "endings.js").read_text(encoding="utf-8")
+for idx, m in enumerate(re.finditer(r"id:\s*'([^']+)'.*?title:\s*'([^']+)'", end_text)):
+    eid, title = m.groups()
+    images.append({
+        "id": eid,
+        "out": f"assets/img/endings/{eid}.jpg",
+        "width": 768,
+        "height": 432,
+        "seed": 3000 + idx,
+        "prompt": f"Atmospheric ending scene representing '{title}' in a 2004 Korean hospital at dawn, {BASE_STYLE}"
+    })
+
+manifest = {
+    "project": "nighthospital",
+    "model": "z_image_turbo_1.0_q8p.ckpt",
+    "sampler": "UniPC Trailing",
+    "steps": 6,
+    "cfg": 1.0,
+    "images": images
+}
+(ROOT / "tools" / "asset_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+print(f"Generated tools/asset_manifest.json with {len(images)} image entries.")

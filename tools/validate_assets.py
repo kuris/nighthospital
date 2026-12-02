@@ -20,7 +20,8 @@ def check_voice():
     out_dir = ROOT / data.get("output_dir", "assets/audio/voice")
     ok, missing = 0, 0
     for clip in data.get("clips", []):
-        p = out_dir / clip["out"]
+        out = clip["out"]
+        p = ROOT / out if out.startswith("assets/") else out_dir / out
         if p.exists() and p.stat().st_size > 512:
             ok += 1
         else:

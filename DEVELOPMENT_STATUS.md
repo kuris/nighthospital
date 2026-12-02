@@ -11,11 +11,11 @@
 - [x] **Phase G-1 — 시나리오 및 구문 자동 검증**: `node tests/validate_scenarios.js` 통과 (3기관, 15일, 55방문, 80인물, 60괴담, 27 CCTV, 12증거, 10엔딩), `node --check` 전체 통과.
 
 ## 2. 미완료 단계 (다음 이어서 할 작업)
+- [x] **Phase F-3 — 로컬 음성 생성 (Qwen3-TTS)**:
+  - `tools/voice_manifest.json` 기준 14종 클립 생성 완료 (`python3 tools/validate_assets.py` -> `VOICE: 14 ok, 0 missing`).
 - [ ] **Phase F-1 — 로컬 이미지 생성 (Draw Things `http://127.0.0.1:7860`)**:
-  - Draw Things 실행 후 `tools/asset_manifest.json` 기반 일괄 생성 및 `python3 tools/validate_assets.py` 자동 검증.
+  - `tools/asset_manifest.json` (121종) 및 `tools/generate_images.py` 준비 완료. Draw Things HTTP 서버 실행 후 `python3 tools/generate_images.py` 일괄 실행 필요.
 - [ ] **Phase F-2 — 로컬 BGM 생성 (YuE Studio)**:
   - `assets/audio/bgm_clinic.mp3`, `bgm_general_hospital.mp3`, `bgm_university_hospital.mp3`, `bgm_ending_true.mp3` 등 생성 및 무결성 검증.
-- [ ] **Phase F-3 — 로컬 음성 생성 (Qwen3-TTS)**:
-  - `HF_HUB_OFFLINE=1 ~/.venvs/qwen3-tts/bin/python tools/generate_voice.py --manifest tools/voice_manifest.json` 실행 및 `--verify` 확인.
 - [ ] **Phase G-2 — 브라우저 E2E 테스트 & Vercel 배포**:
   - PC/모바일 브라우저 콘솔 오류·터치·저장 복원·오디오 확인 및 `nighthospital` Vercel 프로젝트(`https://hospital.chatgpts.kr/`) 배포.
