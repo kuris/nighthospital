@@ -25,6 +25,7 @@ html, body {
 }
 #app { width: 100%; max-width: 100vw; overflow-x: hidden; }
 body.large-text { font-size: 18px; }
+[hidden] { display: none !important; }
 button { font-family: inherit; cursor: pointer; }
 .muted { color: var(--muted); font-size: .88rem; }
 
@@ -370,7 +371,7 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
 
 /* CCTV */
 .cctv-shell { display: flex; flex-direction: column; gap: 8px; }
-.cctv-screen { position: relative; height: 240px; background: #020605; border: 2px solid #1f3d33; border-radius: 8px; overflow: hidden; }
+.cctv-screen { position: relative; height: 300px; background: #020605; border: 2px solid #1f3d33; border-radius: 8px; overflow: hidden; }
 .cctv-img-wrap { width: 100%; height: 100%; transition: transform .2s; }
 .cctv-img-wrap.zoomed { transform: scale(1.35); }
 .cctv-img-wrap img, .cctv-img-wrap svg { width: 100%; height: 100%; object-fit: cover; }
