@@ -507,7 +507,29 @@ window.Sound = (() => {
     });
   }
 
+  let titleVitalTimer = null;
+  function startTitleAmbient() {
+    if (!ctx || titleVitalTimer) return;
+    const beat = () => {
+      if (!titleVitalTimer) return;
+      if (ambientOn && !muted) {
+        // 심장 박동 (두근) + 미세한 생체 모니터 삐 소리
+        heartbeat(0.55);
+        setTimeout(() => { if (titleVitalTimer && ambientOn && !muted) monitorBeep(false); }, 180);
+      }
+      titleVitalTimer = setTimeout(beat, 2100);
+    };
+    titleVitalTimer = setTimeout(beat, 400);
+  }
+  function stopTitleAmbient() {
+    if (titleVitalTimer) {
+      clearTimeout(titleVitalTimer);
+      titleVitalTimer = null;
+    }
+  }
+
   function stopAmbient() {
+    stopTitleAmbient();
     ambientRunning = false;
     clearTimeout(clockTimer);
     clearTimeout(nightEventTimer);
@@ -542,7 +564,7 @@ window.Sound = (() => {
     callBell, xraySnap, monitorBeep, elevatorDing, wheelchairRoll, stethoscopeHeart,
     reveal, startMirrorHum, updateMirrorProximity, stopMirrorHum, heartbeat,
     eerie, yokaiReveal, wrong, good, coin, loreUnlock, gong, endingTheme,
-    startAmbient, stopAmbient, playBGM, stopBGM, setDuck, setBgmVolume, setSfxVolume, setMuted, setAmbient, setVolume, vibrate,
+    startAmbient, stopAmbient, startTitleAmbient, stopTitleAmbient, playBGM, stopBGM, setDuck, setBgmVolume, setSfxVolume, setMuted, setAmbient, setVolume, vibrate,
     get muted() { return muted; },
     get ambientOn() { return ambientOn; },
     get volume() { return volume; }

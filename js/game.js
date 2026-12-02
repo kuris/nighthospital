@@ -135,18 +135,43 @@
   function refreshTitle() {
     const save = Store.getSave();
     const cont = $('#btn-continue');
+    const contSub = $('#continue-sub');
     if (cont) {
       cont.disabled = !save;
-      cont.textContent = save ? `이어하기 (DAY ${save.dayIdx + 1})` : '이어하기';
+      if (contSub) {
+        contSub.textContent = save ? `DAY ${save.dayIdx + 1} 이어서 당직` : '저장된 당직 기록 없음';
+      }
     }
-    const cc = $('#codex-count');
-    if (cc) cc.textContent = `${Store.getLore().length}/${D.lore.length}`;
-    const ch = $('#chars-count');
-    if (ch) ch.textContent = `${Store.getCharacters().length}/${D.characters.length}`;
-    const ev = $('#evidence-count');
-    if (ev) ev.textContent = `${Store.getEvidence().length}/${D.evidence.length}`;
-    const ec = $('#endings-count');
-    if (ec) ec.textContent = `${Store.getEndings().length}/${D.endings.length}`;
+
+    // 진행 상황에 따른 타이틀 배경 전환 (1차 의원 -> 2차 종합병원 -> 3차 대학병원)
+    const unlocked = Store.getUnlockedHospitals();
+    let bgPath = `${IMG_DIR}backgrounds/bg_title_clinic.jpg`;
+    if (unlocked.includes('university')) bgPath = `${IMG_DIR}backgrounds/bg_title_university.jpg`;
+    else if (unlocked.includes('general')) bgPath = `${IMG_DIR}backgrounds/bg_title_general.jpg`;
+    const bgEl = $('#title-bg-img');
+    if (bgEl) {
+      findImage(bgPath).then(src => {
+        const useSrc = src || `${IMG_DIR}backgrounds/title.jpg`;
+        bgEl.style.backgroundImage = `url("${useSrc}")`;
+      });
+    }
+
+    const loreLen = Store.getLore().length;
+    const charLen = Store.getCharacters().length;
+    const evLen = Store.getEvidence().length;
+    const endLen = Store.getEndings().length;
+
+    const cc = $('#codex-count'); if (cc) cc.textContent = `${loreLen}/${D.lore.length}`;
+    const cp = $('#codex-prog'); if (cp) cp.style.width = `${Math.round((loreLen / D.lore.length) * 100)}%`;
+
+    const ch = $('#chars-count'); if (ch) ch.textContent = `${charLen}/${D.characters.length}`;
+    const chp = $('#chars-prog'); if (chp) chp.style.width = `${Math.round((charLen / D.characters.length) * 100)}%`;
+
+    const ev = $('#evidence-count'); if (ev) ev.textContent = `${evLen}/${D.evidence.length}`;
+    const evp = $('#evidence-prog'); if (evp) evp.style.width = `${Math.round((evLen / D.evidence.length) * 100)}%`;
+
+    const ec = $('#endings-count'); if (ec) ec.textContent = `${endLen}/${D.endings.length}`;
+    const ep = $('#endings-prog'); if (ep) ep.style.width = `${Math.round((endLen / D.endings.length) * 100)}%`;
   }
 
   function openHospitalsScreen() {
@@ -156,6 +181,12 @@
     const completed = Store.getCompletedDays();
     const gotLore = Store.getLore();
     const gotChars = Store.getCharacters();
+
+    const CHAPTER_LABELS = {
+      clinic: { chap: 'CHAPTER 01 — 은목의원', tag: '작은 동네 의원. 모든 사건이 시작된 곳.' },
+      general: { chap: 'CHAPTER 02 — 종합병원', tag: '늘어나는 환자와 기록. 서로 맞지 않는 증언들.' },
+      university: { chap: 'CHAPTER 03 — 대학병원', tag: '거대한 의료 시스템. 1994년의 진실이 잠들어 있는 곳.' }
+    };
 
     const grid = $('#hospitals-grid');
     if (!grid) return;
@@ -169,6 +200,7 @@
       const hChars = D.characters.filter(c => c.hospital === h.id);
       const gotHChars = hChars.filter(c => gotChars.includes(c.id)).length;
       const startDayIdx = D.days.findIndex(d => d.hospital === h.id);
+      const meta = CHAPTER_LABELS[h.id] || { chap: h.name, tag: h.subtitle };
 
       const dayChips = isOpen ? `<div class="hosp-days">${hDays.map(d => {
         const idx = D.days.findIndex(x => x.id === d.id);
@@ -176,20 +208,25 @@
         return `<button class="q-chip" data-start-day="${idx}" ${canReplay ? '' : 'disabled'}>DAY ${d.id}${completed.includes(d.id) ? ' ✓' : ''}</button>`;
       }).join('')}</div>` : '';
 
-      return `<div class="hosp-card ${isOpen ? 'open' : 'locked'} phase-${h.phase}">
-        <div class="hosp-tier">${h.tier} · 난이도 ${h.difficulty}</div>
-        <h3>${h.name}</h3>
-        <p class="hosp-sub">${h.subtitle}</p>
-        <p class="hosp-desc">${h.description}</p>
-        <div class="hosp-stats">
-          <span>근무 진행률: <b>${pct}%</b> (${doneDays}/${hDays.length}일)</span>
-          <span>괴담 도감: <b>${gotHLore}/${hLore.length}</b></span>
-          <span>인물 수집: <b>${gotHChars}/${hChars.length}</b></span>
+      return `<article class="ns-chapter-card hosp-card ${isOpen ? 'open' : 'locked'} phase-${h.phase}">
+        <div class="ns-chapter-thumb">
+          <img src="${h.img}" alt="${h.name}" loading="lazy">
+          <span class="ns-chapter-badge">${h.tier} · ${h.difficulty}</span>
         </div>
-        <div class="hosp-sys">${h.systems.map(s => `<span class="sys-tag">${s}</span>`).join('')}</div>
-        ${isOpen ? `<button class="btn primary" data-start-day="${startDayIdx}">${h.name} 당직 시작</button>${dayChips}`
-                 : `<div class="hosp-lock-msg">🔒 이전 의료기관 근무 완료 후 해금됩니다</div>`}
-      </div>`;
+        <div class="ns-chapter-body">
+          <h3>${meta.chap}</h3>
+          <p class="hosp-sub">${meta.tag}</p>
+          <p class="hosp-desc">${h.description}</p>
+          <div class="hosp-stats">
+            <span>근무 진행률: <b>${pct}%</b> (${doneDays}/${hDays.length}일)</span>
+            <div class="ns-col-prog"><i style="width:${pct}%"></i></div>
+            <span>괴담: <b>${gotHLore}/${hLore.length}</b> · 인물: <b>${gotHChars}/${hChars.length}</b></span>
+          </div>
+          <div class="hosp-sys">${h.systems.map(s => `<span class="sys-tag">${s}</span>`).join('')}</div>
+          ${isOpen ? `<button class="btn primary" data-start-day="${startDayIdx}">${h.name} 당직 시작</button>${dayChips}`
+                   : `<div class="hosp-lock-msg">🔒 이전 의료기관 근무 완료 후 해금됩니다</div>`}
+        </div>
+      </article>`;
     }).join('');
 
     grid.querySelectorAll('[data-start-day]').forEach(btn => {
@@ -241,6 +278,7 @@
     CCTV.resetForDay(d.hospital, d.date);
     Comms.resetForDay(d.hospital);
     MedTools.resetForDay();
+    Sound.stopTitleAmbient();
     Sound.startAmbient(d.id);
 
     // 의료기관별 탭 표시 제어
@@ -833,6 +871,17 @@
     syncSoundButtons();
     refreshTitle();
 
+    // 첫 사용자 입력 시 타이틀 배경음(BGM + 바이탈 사인 + 심장소리) 자동 시작
+    const unlockTitleAudio = () => {
+      Sound.resume();
+      if ($('#screen-title')?.classList.contains('active')) {
+        Sound.playBGM('bgm_title');
+        Sound.startTitleAmbient();
+      }
+    };
+    document.addEventListener('pointerdown', unlockTitleAudio, { once: true });
+    document.addEventListener('keydown', unlockTitleAudio, { once: true });
+
     CCTV.init({
       onResolve: anom => {
         S.score += 10000;
@@ -885,6 +934,9 @@
     };
 
     $('#btn-new')?.addEventListener('click', startNew);
+    document.querySelectorAll('.menu-cta, .sec-link, .ns-col-item').forEach(b => {
+      b.addEventListener('mouseenter', () => { if (!b.disabled) Sound.hover(); });
+    });
     $('#btn-continue')?.addEventListener('click', continueGame);
     $('#btn-hospitals')?.addEventListener('click', openHospitalsScreen);
     $('#btn-hosp-back')?.addEventListener('click', () => { Sound.click(); show('screen-title'); });

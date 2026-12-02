@@ -18,5 +18,5 @@
   - (후속 폴리싱 메모: CCTV 일부 이미지의 깨진 간판 글씨 영역은 향후 글로벌화 대비 무문자 클린업 처리 예정)
 - [x] **Phase F-2 — 로컬 BGM 생성 (YuE Studio)**:
   - `assets/audio/bgm_title.mp3`, `bgm_clinic.mp3`, `bgm_general_hospital.mp3`, `bgm_university_hospital.mp3`, `bgm_ending_true.mp3` 5종 생성 및 검증 완료 (`BGM: 5 ok, 0 missing`).
-- [ ] **Phase G-2 — 브라우저 E2E 테스트 & Vercel 배포**:
-  - PC/모바일 브라우저 콘솔 오류·터치·저장 복원·오디오 확인 및 `nighthospital` Vercel 프로젝트(`https://hospital.chatgpts.kr/`) 배포.
+- [x] **Phase G-2 — UI 고급화 & 브라우저·배포 검증**:
+  - `css/night-series.css` 공통 브랜드 시스템 및 영화 포스터형 메인 화면(`bg_title_clinic/general/university.jpg`) 적용, 타이틀 바이탈·심장소리 앰비언트 추가, 보컬 배제 순수 인스트루멘탈 BGM 5종 재생성, Chrome `1920×1080`·`1440×900`·`390×844` 스크린샷 검증 및 Vercel 배포 완료.

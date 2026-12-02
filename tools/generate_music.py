@@ -18,32 +18,32 @@ TRACKS = [
     {
         "id": "bgm_title",
         "out": "assets/audio/bgm_title.mp3",
-        "seed": 4101,
-        "style": "dark ambient minimal piano cold hospital midnight drone eerie Korean horror instrumental"
+        "seed": 4201,
+        "style": "pure instrumental, no vocals, no singing, no speech, dark ambient minimal solo piano, cold hospital midnight drone"
     },
     {
         "id": "bgm_clinic",
         "out": "assets/audio/bgm_clinic.mp3",
-        "seed": 4102,
-        "style": "minimalist quiet piano ticking clock subtle tension late night clinic ambient instrumental"
+        "seed": 4202,
+        "style": "pure instrumental, no vocals, no singing, no speech, minimalist quiet solo piano, ticking clock ambient"
     },
     {
         "id": "bgm_general_hospital",
         "out": "assets/audio/bgm_general_hospital.mp3",
-        "seed": 4103,
-        "style": "cold dark ambient metallic resonance low bass drone empty hospital corridor tension instrumental"
+        "seed": 4203,
+        "style": "pure instrumental, no vocals, no singing, no speech, cold dark ambient metallic resonance, low bass drone"
     },
     {
         "id": "bgm_university_hospital",
         "out": "assets/audio/bgm_university_hospital.mp3",
-        "seed": 4104,
-        "style": "deep ominous drone dissonant strings industrial hum psychological horror hospital instrumental"
+        "seed": 4204,
+        "style": "pure instrumental, no vocals, no singing, no speech, deep ominous drone, dissonant strings, industrial hum"
     },
     {
         "id": "bgm_ending_true",
         "out": "assets/audio/bgm_ending_true.mp3",
-        "seed": 4105,
-        "style": "melancholic solo piano soft Korean geomungo dawn emotional ambient ending instrumental"
+        "seed": 4205,
+        "style": "pure instrumental, no vocals, no singing, no speech, melancholic solo piano, soft ambient pads, emotional ending"
     }
 ]
 
@@ -109,7 +109,7 @@ def main():
             req = {
                 "cmd": "generate",
                 "style": t["style"],
-                "lyrics": "[intro]\n",
+                "lyrics": "[instrumental]\n[outro]\n",
                 "instrumental": True,
                 "cot": "off",
                 "quality": "draft",

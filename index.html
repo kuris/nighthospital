@@ -15,7 +15,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23071012'/><rect x='14' y='14' width='72' height='72' rx='6' fill='none' stroke='%2338bdf8' stroke-width='5'/><text x='50' y='64' font-size='40' text-anchor='middle' fill='%2338bdf8' font-family='monospace'>病</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;700;900&family=Song+Myung&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/night-series.css">
   <link rel="stylesheet" href="css/style.css">
   <meta name="google-adsense-account" content="ca-pub-3321070604000141">
 </head>
@@ -24,36 +25,74 @@
 
   <!-- ================= 타이틀 ================= -->
   <section id="screen-title" class="screen active">
-    <div class="hospital-sky">
+    <div class="title-bg-stage" id="title-bg-stage">
+      <div class="title-bg-img" id="title-bg-img"></div>
+      <div class="title-shadow-drift"></div>
+      <div class="title-scrim"></div>
+      <div class="title-vignette"></div>
       <div class="crt-scanlines"></div>
       <div class="fluorescent-glow"></div>
-      <div class="rain-overlay"></div>
+      <div class="title-film-grain"></div>
     </div>
-    <div class="title-wrap">
-      <div class="title-badge">2004년 11월 · 1차·2차·3차 의료기관 통합 야간 당직</div>
-      <p class="title-kicker">NIGHT HOSPITAL</p>
-      <h1 class="title-main">심야 병동</h1>
-      <p class="title-tag">퇴원한 환자가 모두 병원을 떠난 것은 아니다.</p>
-      <div class="title-brief">
-        동네 의원에서 시작해 지역 종합병원, 대형 대학병원까지—<br>
-        차트, 팔찌, 호출벨, X-Ray, PACS, 27채널 CCTV를 직접 조작하여 1994년의 진실을 밝히십시오.
-      </div>
-      <div class="title-menu">
-        <button class="btn primary" id="btn-new">새로운 당직 시작</button>
-        <button class="btn" id="btn-continue" disabled>이어하기</button>
-        <button class="btn" id="btn-hospitals">의료기관 선택</button>
-        <button class="btn" id="btn-codex">병원 괴담 도감 <small id="codex-count"></small></button>
-        <button class="btn" id="btn-chars">인물 도감 <small id="chars-count"></small></button>
-        <button class="btn" id="btn-evidence">증거 기록 <small id="evidence-count"></small></button>
-        <button class="btn" id="btn-endings-list">수집한 엔딩 <small id="endings-count"></small></button>
-        <button class="btn ghost" id="btn-help">당직 수칙</button>
-        <button class="btn ghost" id="btn-settings">환경 설정</button>
-        <button class="btn ghost" id="btn-credits">제작 정보 · NIGHT SERIES</button>
-      </div>
-      <div class="title-foot">
-        <button class="icon-btn" id="btn-mute-title" title="소리 켜기/끄기">🔊</button>
-        <span>가상 의료기관 배경의 허구 심리 공포 추리게임 · 진행 상황은 브라우저에 자동 저장됩니다</span>
-      </div>
+
+    <div class="title-layout">
+      <header class="title-hero">
+        <div class="ns-brand-header">
+          <span class="ns-brand-dot"></span>
+          <span>NIGHT SERIES / VOL.03</span>
+        </div>
+        <p class="title-kicker">NIGHT HOSPITAL</p>
+        <h1 class="title-main">심야 병동</h1>
+        <p class="title-tag">“퇴원한 환자가 모두 병원을 떠난 것은 아니다.”</p>
+        <p class="title-brief">
+          2004년 겨울, 대한민국. 동네 의원에서 대형 대학병원까지—<br>
+          차트와 팔찌, X-Ray, PACS, 27채널 CCTV 너머의 진실을 직접 찾아내십시오.
+        </p>
+
+        <nav class="title-primary-menu" aria-label="주요 메뉴">
+          <button class="menu-cta primary" id="btn-new">
+            <span class="cta-title">새로운 당직 시작</span>
+            <span class="cta-sub">2004.11.01 · 1차 은목의원부터</span>
+          </button>
+          <button class="menu-cta" id="btn-continue" disabled>
+            <span class="cta-title">이어하기</span>
+            <span class="cta-sub" id="continue-sub">저장된 당직 기록 없음</span>
+          </button>
+          <button class="menu-cta" id="btn-hospitals">
+            <span class="cta-title">의료기관 선택</span>
+            <span class="cta-sub">CHAPTER 01 — 03</span>
+          </button>
+        </nav>
+
+        <div class="title-secondary-menu" aria-label="보조 메뉴">
+          <button class="sec-link" id="btn-help">📋 당직 수칙</button>
+          <button class="sec-link" id="btn-settings">⚙ 환경 설정</button>
+          <button class="sec-link" id="btn-credits">ℹ 제작 정보 · NIGHT SERIES</button>
+          <button class="sec-link icon-only" id="btn-mute-title" title="소리 켜기/끄기">🔊</button>
+        </div>
+      </header>
+
+      <footer class="title-bottom">
+        <div class="ns-collection-bar" aria-label="수집 현황">
+          <button class="ns-col-item" id="btn-codex">
+            <div class="ns-col-top"><span>📓 병원 괴담</span><span class="ns-col-val" id="codex-count">0/60</span></div>
+            <div class="ns-col-prog"><i id="codex-prog" style="width:0%"></i></div>
+          </button>
+          <button class="ns-col-item" id="btn-chars">
+            <div class="ns-col-top"><span>👥 등장인물</span><span class="ns-col-val" id="chars-count">0/80</span></div>
+            <div class="ns-col-prog"><i id="chars-prog" style="width:0%"></i></div>
+          </button>
+          <button class="ns-col-item" id="btn-evidence">
+            <div class="ns-col-top"><span>🗂 증거 기록</span><span class="ns-col-val" id="evidence-count">0/12</span></div>
+            <div class="ns-col-prog"><i id="evidence-prog" style="width:0%"></i></div>
+          </button>
+          <button class="ns-col-item" id="btn-endings-list">
+            <div class="ns-col-top"><span>🎞 수집한 엔딩</span><span class="ns-col-val" id="endings-count">0/10</span></div>
+            <div class="ns-col-prog"><i id="endings-prog" style="width:0%"></i></div>
+          </button>
+        </div>
+        <p class="title-disclaimer">가상 의료기관 배경의 허구 심리 공포 추리게임 · 진행 상황은 브라우저에 자동 저장됩니다</p>
+      </footer>
     </div>
   </section>
 
