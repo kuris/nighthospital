@@ -13,9 +13,10 @@
 ## 2. 미완료 단계 (다음 이어서 할 작업)
 - [x] **Phase F-3 — 로컬 음성 생성 (Qwen3-TTS)**:
   - `tools/voice_manifest.json` 기준 14종 클립 생성 완료 (`python3 tools/validate_assets.py` -> `VOICE: 14 ok, 0 missing`).
-- [ ] **Phase F-1 — 로컬 이미지 생성 (Draw Things `http://127.0.0.1:7860`)**:
-  - `tools/asset_manifest.json` (121종) 및 `tools/generate_images.py` 준비 완료. Draw Things HTTP 서버 실행 후 `python3 tools/generate_images.py` 일괄 실행 필요.
-- [ ] **Phase F-2 — 로컬 BGM 생성 (YuE Studio)**:
-  - `assets/audio/bgm_clinic.mp3`, `bgm_general_hospital.mp3`, `bgm_university_hospital.mp3`, `bgm_ending_true.mp3` 등 생성 및 무결성 검증.
+- [x] **Phase F-1 — 로컬 이미지 생성 (Draw Things `http://127.0.0.1:7860`)**:
+  - `tools/asset_manifest.json` 121종(배경·병원 4종 + CCTV 27종 + 인물 80종 + 엔딩 10종) 생성 및 검증 완료 (`IMAGES: 121 present, 0 corrupt`), 인물 80종 한국 드라마풍 프롬프트로 2차 재생성 완료.
+  - (후속 폴리싱 메모: CCTV 일부 이미지의 깨진 간판 글씨 영역은 향후 글로벌화 대비 무문자 클린업 처리 예정)
+- [x] **Phase F-2 — 로컬 BGM 생성 (YuE Studio)**:
+  - `assets/audio/bgm_title.mp3`, `bgm_clinic.mp3`, `bgm_general_hospital.mp3`, `bgm_university_hospital.mp3`, `bgm_ending_true.mp3` 5종 생성 및 검증 완료 (`BGM: 5 ok, 0 missing`).
 - [ ] **Phase G-2 — 브라우저 E2E 테스트 & Vercel 배포**:
   - PC/모바일 브라우저 콘솔 오류·터치·저장 복원·오디오 확인 및 `nighthospital` Vercel 프로젝트(`https://hospital.chatgpts.kr/`) 배포.

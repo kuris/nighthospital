@@ -34,20 +34,35 @@ for idx, m in enumerate(re.finditer(r"id:\s*'([^']+)',\s*hospital:\s*'([^']+)',\
         "width": 512,
         "height": 384,
         "seed": 1000 + idx,
-        "prompt": f"Fixed high-angle analog CRT surveillance footage of {name} in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain."
+        "prompt": f"Fixed high-angle analog CRT surveillance footage of {name} in a 2004 Korean hospital at midnight, greenish tint, low contrast, film grain, no text, no signage, no letters, blank walls."
     })
 
 # 80 characters
 char_text = (ROOT / "data" / "characters.js").read_text(encoding="utf-8")
-for idx, m in enumerate(re.finditer(r"id:\s*'([^']+)',\s*hospital:\s*'([^']+)',\s*name:\s*'([^']+)',\s*age:\s*'([^']+)',\s*role:\s*'([^']+)'", char_text)):
-    cid, hosp, name, age, role = m.groups()
+char_blocks = re.findall(
+    r"\{\s*id:\s*'([^']+)',\s*hospital:\s*'([^']+)',\s*name:\s*'([^']+)',\s*age:\s*'([^']+)',\s*role:\s*'([^']+)'[^}]*?gender:\s*'([mf])'[^}]*?age:\s*'([^']+)'",
+    char_text,
+    re.DOTALL,
+)
+for idx, (cid, hosp, name, age_kor, role, gender, age_grp) in enumerate(char_blocks):
+    if gender == "f":
+        if age_grp in ("young", "adult"):
+            beauty = "gorgeous, elegant, attractive young adult Korean woman, Korean drama actress visual, delicate refined features, clear glowing skin, soft flattering 85mm cinematic portrait lighting, gentle composed expression"
+        else:
+            beauty = "graceful, dignified adult Korean woman, Korean drama actress visual, natural clear skin, warm flattering cinematic portrait lighting"
+    else:
+        if age_grp in ("young", "adult"):
+            beauty = "handsome, stylish, attractive young adult Korean man, Korean drama actor visual, sharp refined jawline, clear skin, soft flattering 85mm cinematic portrait lighting, calm intelligent expression"
+        else:
+            beauty = "charismatic, distinguished adult Korean man, Korean drama actor visual, natural skin, flattering cinematic portrait lighting"
+
     images.append({
         "id": f"char_{cid}",
         "out": f"assets/img/portraits/{cid}.jpg",
         "width": 448,
         "height": 600,
-        "seed": 2000 + idx,
-        "prompt": f"Portrait of an adult Korean {role} ({age}), authentic early 2000s Korean hospital attire, realistic facial features, natural skin texture, midnight fluorescent lighting, {BASE_STYLE}"
+        "seed": 5000 + idx,
+        "prompt": f"Close-up upper body portrait of a {beauty}, wearing authentic early 2000s Korean hospital {role} attire, clean soft-lit hospital corridor background, high aesthetic photorealistic film still."
     })
 
 # 10 endings

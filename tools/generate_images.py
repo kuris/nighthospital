@@ -48,12 +48,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default="tools/asset_manifest.json")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--prefix", default="")
     args = ap.parse_args()
 
     manifest = json.loads((ROOT / args.manifest).read_text(encoding="utf-8"))
     items = manifest.get("images", [])
+    if args.prefix:
+        items = [x for x in items if x["id"].startswith(args.prefix)]
     done, skipped, failed = 0, 0, 0
     for item in items:
+        if args.limit and done >= args.limit:
+            break
         out_path = ROOT / item["out"]
         if not args.force and out_path.exists() and out_path.stat().st_size > 1024:
             skipped += 1

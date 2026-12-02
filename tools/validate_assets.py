@@ -38,12 +38,33 @@ def check_images():
     return len(files), len(corrupt)
 
 
+def check_bgm():
+    audio_dir = ROOT / "assets" / "audio"
+    required = [
+        "bgm_title.mp3",
+        "bgm_clinic.mp3",
+        "bgm_general_hospital.mp3",
+        "bgm_university_hospital.mp3",
+        "bgm_ending_true.mp3",
+    ]
+    ok, missing = 0, 0
+    for name in required:
+        p = audio_dir / name
+        if p.exists() and p.stat().st_size > 1024:
+            ok += 1
+        else:
+            missing += 1
+    print(f"BGM: {ok} ok, {missing} missing")
+    return ok, missing
+
+
 def main():
     v_ok, v_miss = check_voice()
+    b_ok, b_miss = check_bgm()
     i_ok, i_bad = check_images()
     if i_bad > 0:
         sys.exit(1)
-    print(f"SUMMARY: voice={v_ok}/{v_ok + v_miss}, images={i_ok}")
+    print(f"SUMMARY: voice={v_ok}/{v_ok + v_miss}, bgm={b_ok}/{b_ok + b_miss}, images={i_ok}")
 
 
 if __name__ == "__main__":
