@@ -127,10 +127,10 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
 }
 .title-brief { font-size: .88rem; color: var(--muted); line-height: 1.65; margin: 0 0 24px; }
 
-.title-primary-menu { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 340px; margin-bottom: 18px; }
+.title-primary-menu { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 380px; margin-bottom: 18px; }
 .menu-cta {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  padding: 13px 16px; border-radius: 6px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: 13px 16px; border-radius: 6px; min-height: 44px;
   background: rgba(8, 20, 24, 0.78); backdrop-filter: blur(8px);
   border: 1px solid rgba(148, 198, 208, 0.22); color: var(--text);
   text-align: left; transition: all .2s ease;
@@ -145,8 +145,8 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
   border-color: rgba(94, 234, 212, 0.55);
 }
 .menu-cta:disabled { opacity: .4; cursor: not-allowed; }
-.cta-title { font-size: 1rem; font-weight: 700; letter-spacing: .02em; }
-.cta-sub { font-size: .74rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+.cta-title { font-size: 1.02rem; font-weight: 700; letter-spacing: .02em; word-break: keep-all; white-space: nowrap; }
+.cta-sub { font-size: .78rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
 
 .title-secondary-menu { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sec-link {
@@ -243,19 +243,19 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
   overflow-y: auto;
 }
 .scene {
-  position: relative; height: 250px; border-radius: 8px; overflow: hidden;
-  border: 3px solid #1e3338;
-  box-shadow: inset 0 0 40px rgba(0,0,0,.85), 0 6px 18px rgba(0,0,0,.45);
-  background: radial-gradient(circle at 50% 25%, #0c1d21 0%, #04090b 85%);
+  position: relative; height: 215px; border-radius: 8px; overflow: hidden;
+  border: 2px solid #1e3338;
+  box-shadow: inset 0 0 22px rgba(0,0,0,.58), 0 6px 18px rgba(0,0,0,.45);
+  background: radial-gradient(circle at 50% 25%, #12282d 0%, #060e11 90%);
   flex-shrink: 0;
 }
 .scene::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   border-top: 2px solid rgba(167, 243, 208, 0.12);
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
 }
 .portrait-wrap { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-end; }
-.portrait-wrap img, .portrait-svg { height: 96%; width: auto; object-fit: contain; pointer-events: none; }
+.portrait-wrap img, .portrait-svg { height: 98%; width: auto; object-fit: contain; pointer-events: none; }
 .reveal { position: absolute; inset: 0; pointer-events: none; clip-path: circle(0px at 50% 50%); background: rgba(12,35,30,.55); }
 .scene.mirror-on .lens { display: block; }
 .lens {
@@ -269,9 +269,9 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
   font-size: .72rem; padding: 2px 7px; border-radius: 4px;
 }
 
-.speech { padding: 10px 12px; min-height: 78px; cursor: pointer; position: relative; }
-.speech-name { font-weight: 700; font-size: .84rem; color: #0f4c5c; margin-bottom: 4px; }
-.speech-text { font-size: .9rem; line-height: 1.5; }
+.speech { padding: 10px 12px; min-height: 74px; cursor: pointer; position: relative; }
+.speech-name { font-weight: 700; font-size: .88rem; color: #0f4c5c; margin-bottom: 4px; }
+.speech-text { font-size: .95rem; line-height: 1.55; }
 .speech-more { display: none; position: absolute; right: 10px; bottom: 6px; font-size: .75rem; }
 .speech.has-more .speech-more { display: block; }
 
@@ -311,18 +311,32 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
     radial-gradient(circle at 38% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
     repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 14px),
     linear-gradient(180deg, #101f23 0%, #091316 100%);
-  border: 2px solid #1b3238; border-radius: 8px; overflow: hidden;
+  border: 2px solid #1b3238; border-radius: 8px; overflow: auto;
   box-shadow: inset 0 0 50px rgba(0,0,0,.65);
 }
-.desk-hint { position: absolute; bottom: 8px; left: 12px; font-size: .78rem; color: var(--muted); pointer-events: none; }
-.doc-card {
-  position: absolute; width: 255px; padding: 12px; cursor: grab; user-select: none;
-  font-size: .82rem;
+.desk-surface.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-content: start;
+  gap: 12px;
+  padding: 12px 12px 36px;
 }
-.doc-title { font-weight: 700; border-bottom: 1px solid #9e967d; padding-bottom: 4px; margin-bottom: 6px; font-size: .88rem; }
-.field { display: flex; justify-content: space-between; margin: 3px 0; gap: 8px; }
-.field .lbl { color: #5c584a; }
-.field .val { font-weight: 600; text-align: right; }
+.desk-surface.compare-grid .doc-card {
+  position: relative;
+  left: auto !important;
+  top: auto !important;
+  width: 100%;
+  cursor: default;
+}
+.desk-hint { position: absolute; bottom: 8px; left: 12px; font-size: .82rem; color: #cbd5e1; background: rgba(7, 16, 18, .82); padding: 4px 10px; border-radius: 999px; pointer-events: none; z-index: 30; }
+.doc-card {
+  position: absolute; width: 265px; padding: 12px 14px; cursor: grab; user-select: none;
+  font-size: .92rem;
+}
+.doc-title { font-weight: 700; border-bottom: 1px solid #9e967d; padding-bottom: 4px; margin-bottom: 6px; font-size: .96rem; }
+.field { display: flex; justify-content: space-between; margin: 4px 0; gap: 8px; }
+.field .lbl { color: #474337; font-weight: 600; font-size: .88rem; }
+.field .val { font-weight: 700; text-align: right; font-size: .95rem; }
 .seal-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #9e967d; }
 .seal-mark { border: 1.5px solid #b91c1c; color: #b91c1c; padding: 1px 6px; font-weight: 700; font-size: .74rem; }
 .seal-none { color: #b91c1c; font-size: .74rem; font-weight: 700; }
@@ -372,7 +386,7 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
 /* CCTV */
 .cctv-shell { display: flex; flex-direction: column; gap: 8px; }
 .cctv-screen { position: relative; height: 300px; background: #020605; border: 2px solid #1f3d33; border-radius: 8px; overflow: hidden; }
-.cctv-img-wrap { width: 100%; height: 100%; transition: transform .2s; filter: contrast(112%) saturate(78%) blur(0.4px); }
+.cctv-img-wrap { width: 100%; height: 100%; transition: transform .2s; filter: brightness(108%) contrast(110%) saturate(82%); }
 .cctv-img-wrap.zoomed { transform: scale(1.35); }
 .cctv-img-wrap img, .cctv-img-wrap svg { width: 100%; height: 100%; object-fit: cover; }
 .cctv-hud { position: absolute; inset: 0; pointer-events: none; padding: 8px 12px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: .78rem; color: #86efac; text-shadow: 0 1px 2px #000; }
@@ -380,7 +394,7 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
 .rec-dot { color: #f87171; }
 #cctv-status.anom { color: #f87171; font-weight: 700; }
 .cctv-anomaly-layer { position: absolute; inset: 0; pointer-events: none; }
-.cctv-ghost-silhouette { position: absolute; left: 48%; top: 30%; width: 42px; height: 110px; background: radial-gradient(ellipse, rgba(0,0,0,.85), transparent); filter: blur(2px); }
+.cctv-ghost-silhouette { position: absolute; left: 48%; top: 28%; width: 48px; height: 118px; background: radial-gradient(ellipse, rgba(167, 243, 208, .28) 0%, rgba(16, 40, 32, .88) 46%, transparent 74%); box-shadow: 0 0 14px rgba(134, 239, 172, .35); filter: blur(1px); }
 .cctv-anom-tag { position: absolute; bottom: 28px; left: 12px; background: rgba(185,28,28,.85); color: #fff; font-size: .76rem; padding: 2px 8px; border-radius: 4px; }
 .cctv-off-overlay { position: absolute; inset: 0; background: #050807; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--muted); }
 .cctv-channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 5px; }
@@ -464,10 +478,159 @@ body.low-spec .crt-scanlines, body.low-spec .title-film-grain { animation: none;
 
 /* 모바일 대응 */
 @media (max-width: 768px) {
-  #screen-game { height: auto; min-height: 100vh; overflow: visible; }
+  #screen-game { height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+  .topbar { height: auto; min-height: 48px; padding: 6px 8px; padding-top: calc(6px + env(safe-area-inset-top)); flex-wrap: wrap; gap: 6px; }
+  .tb-left, .tb-right { flex-wrap: wrap; gap: 6px; }
+  .tb-date { display: none; }
   .game-main { grid-template-columns: 1fr; overflow: visible; }
-  .booth { border-right: none; border-bottom: 1px solid var(--border); }
-  .scene { height: 210px; }
-  .stamp-bar { grid-template-columns: repeat(2, 1fr); position: sticky; bottom: 0; z-index: 15; }
+  .booth, .desk, .mode-panel, .emr-section { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .booth { border-right: none; border-bottom: 1px solid var(--border); padding: 8px; }
+  .rules-panel { word-break: keep-all; overflow-wrap: anywhere; }
+  .emr-body { overflow-x: auto; }
+  .scene { height: 185px; }
+  .tool-btn, .q-chip, .con-tab, .desk-tab { min-height: 44px; display: inline-flex; align-items: center; }
+  .desk-surface.compare-grid { grid-template-columns: 1fr; padding: 10px 10px 42px; }
+  .stamp-bar { grid-template-columns: repeat(2, 1fr); position: sticky; bottom: 0; z-index: 15; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+  .stamp-btn { min-height: 48px; }
   .pacs-controls { grid-template-columns: 1fr; }
 }
+
+/* =========================================================
+ *  의료기관별 플레이 그래픽 & UI 차별화 (2004 대한민국)
+ * ========================================================= */
+#screen-game .scene-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--hosp-bg-img, none);
+  background-size: cover; background-position: center;
+  opacity: .22; filter: blur(1px);
+}
+
+/* 1차: 은목의원 — 바랜 목재 접수창, 따뜻한 스탠드 조명, 종이 중심 */
+#screen-game.hospital-clinic .topbar { background: #1a120b; border-bottom-color: #523922; }
+#screen-game.hospital-clinic .tb-hosp { background: #4a3018; color: #fde68a; }
+#screen-game.hospital-clinic .booth { background: #17100a; border-right-color: #4a3520; }
+#screen-game.hospital-clinic .scene {
+  border: 4px solid #6b4728; border-bottom-width: 10px;
+  background: radial-gradient(circle at 50% 25%, #2b1d11 0%, #120b06 90%);
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, .62), 0 6px 16px rgba(0, 0, 0, .5);
+}
+#screen-game.hospital-clinic .scene::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(107, 71, 40, .55) 0 8px, transparent 8px calc(100% - 8px), rgba(107, 71, 40, .55) calc(100% - 8px)),
+    linear-gradient(180deg, rgba(255, 204, 128, .12), transparent 45%);
+}
+#screen-game.hospital-clinic .desk { background: #150e09; }
+#screen-game.hospital-clinic .console-switcher { background: #120b07; border-bottom-color: #4a3520; }
+#screen-game.hospital-clinic .con-tab.active { background: #4a3018; border-color: #f59e0b; color: #fef3c7; }
+#screen-game.hospital-clinic .con-tab[data-mode="xray"],
+#screen-game.hospital-clinic .con-tab[data-mode="cctv"] { opacity: .86; font-size: .79rem; }
+#screen-game.hospital-clinic .desk-surface {
+  background:
+    radial-gradient(circle at 20% 12%, rgba(251, 191, 36, .18) 0%, transparent 52%),
+    repeating-linear-gradient(92deg, rgba(255, 215, 160, .025) 0 4px, transparent 4px 18px),
+    linear-gradient(180deg, #3b2616 0%, #24160c 100%);
+  border-color: #5c3d22;
+}
+#screen-game.hospital-clinic .stamp-bar { background: #160e08; border-top-color: #4a3520; }
+
+/* 2차: 은목종합병원 — 회색 병동 스테이션, 차가운 형광등, OCS/호출벨/이중 X-Ray */
+#screen-game.hospital-general .topbar { background: #10191e; border-bottom-color: #334155; }
+#screen-game.hospital-general .tb-hosp { background: #1e293b; color: #bae6fd; border: 1px solid #475569; }
+#screen-game.hospital-general .booth { background: #111a1f; border-right-color: #334155; }
+#screen-game.hospital-general .scene {
+  border: 3px solid #475569;
+  background: radial-gradient(circle at 50% 18%, #1e2f38 0%, #0b1317 90%);
+}
+#screen-game.hospital-general .scene::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(180deg, rgba(186, 230, 253, .14) 0%, transparent 32%);
+}
+#screen-game.hospital-general .desk { background: #11191e; }
+#screen-game.hospital-general .console-switcher { background: #0d1519; border-bottom-color: #334155; }
+#screen-game.hospital-general .con-tab.active { background: #1e3a4c; border-color: #38bdf8; color: #e0f2fe; }
+#screen-game.hospital-general .desk-surface {
+  background:
+    radial-gradient(circle at 50% 8%, rgba(186, 230, 253, .10) 0%, transparent 55%),
+    linear-gradient(180deg, #1d272d 0%, #121a1e 100%);
+  border-color: #3b4b54;
+}
+#screen-game.hospital-general .stamp-bar { background: #0d1519; border-top-color: #334155; }
+
+/* 3차: 은목대학교 의료원 — 2004년 최신식 중앙관제실, 다중 모니터/기록 중심 */
+@media (min-width: 769px) {
+  #screen-game.hospital-university .game-main { grid-template-columns: 335px 1fr; }
+  #screen-game.hospital-university .scene { height: 170px; }
+}
+#screen-game.hospital-university .topbar { background: #08121c; border-bottom-color: #1e3a5f; }
+#screen-game.hospital-university .tb-hosp { background: #0f2942; color: #7dd3fc; border: 1px solid #38bdf8; }
+#screen-game.hospital-university .booth { background: #08111a; border-right-color: #1e3a5f; }
+#screen-game.hospital-university .scene {
+  border: 2px solid #1e3a5f;
+  background: radial-gradient(circle at 50% 25%, #102438 0%, #050c14 90%);
+}
+#screen-game.hospital-university .desk { background: #071019; }
+#screen-game.hospital-university .console-switcher { background: #060d15; border-bottom-color: #1e3a5f; }
+#screen-game.hospital-university .con-tab.active { background: #0e3454; border-color: #38bdf8; color: #f0f9ff; }
+#screen-game.hospital-university .desk-surface {
+  background:
+    radial-gradient(circle at 50% 15%, rgba(56, 189, 248, .08) 0%, transparent 60%),
+    linear-gradient(90deg, rgba(56, 189, 248, .03) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(56, 189, 248, .03) 1px, transparent 1px),
+    linear-gradient(180deg, #0b1824 0%, #071018 100%);
+  background-size: auto, 28px 28px, 28px 28px, auto;
+  border-color: #1e3a5f;
+}
+#screen-game.hospital-university .stamp-bar { background: #060e16; border-top-color: #1e3a5f; }
+
+/* 이중 X-Ray 필름 슬롯 표시 */
+.xray-slot-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.xray-slot {
+  font-size: .78rem; padding: 4px 10px; border-radius: 4px;
+  border: 1px solid var(--border); background: #0b161a; color: var(--muted);
+}
+.xray-slot.on { border-color: #38bdf8; background: #0c2c3d; color: #e0f2fe; }
+.xray-slot.off { border-color: #475569; background: #0f172a; color: #94a3b8; }
+
+/* PACS 영상 중심 워크스페이스 */
+.pacs-workspace { display: grid; grid-template-columns: 1fr 220px; gap: 12px; align-items: start; }
+.pacs-hud-readout { font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: #7dd3fc; background: #091a26; padding: 3px 8px; border-radius: 4px; border: 1px solid #1e3a5f; }
+.pacs-workspace .pacs-controls { grid-template-columns: 1fr; }
+.pacs-workspace .pacs-controls label span { display: flex; justify-content: space-between; font-size: .82rem; }
+@media (max-width: 900px) {
+  .pacs-workspace { grid-template-columns: 1fr; }
+}
+
+/* 구형 OCS vs 통합 EMR 섹션 구분 */
+.ocs-general .emr-section {
+  background: #0b151d; border: 2px solid #475569; border-radius: 4px; padding: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.emr-univ .emr-section {
+  background: #0a1724; border: 1px solid #1e3a5f; border-left: 4px solid #38bdf8;
+  border-radius: 6px; padding: 10px;
+}
+.emr-section h4 { margin: 0 0 8px; display: flex; align-items: center; gap: 6px; font-size: .9rem; }
+.sec-cnt { background: #133640; color: #7dd3fc; font-size: .74rem; padding: 1px 7px; border-radius: 999px; }
+
+/* CCTV 구역별 그룹 & 선택 채널 고정 바 */
+.cctv-active-bar {
+  background: #091a16; border: 1px solid #1f4d3d; border-radius: 5px;
+  padding: 6px 10px; font-size: .82rem; color: #a7f3d0; margin-bottom: 6px;
+}
+.cctv-zone { margin-bottom: 8px; }
+.cctv-zone-title { font-size: .74rem; color: #94a3b8; font-weight: 700; margin-bottom: 4px; letter-spacing: .04em; }
+.cctv-zone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 5px; }
+.cctv-channels.grouped { display: block; }
+
+/* 병실 호출벨 위치 & 읽음 상태 배지 */
+.bell-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bell-loc { background: #1e293b; color: #cbd5e1; font-size: .72rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+.bell-status { font-size: .74rem; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+.bell-status.unread { background: #78350f; color: #fef3c7; }
+.bell-status.read { background: #1e293b; color: #94a3b8; }
+.bell-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* 공통: 판정 바 및 핵심 텍스트 가독성 보장 */
+.stamp-bar .stamp-btn { color: #f8fafc; }
+.stamp-bar .stamp-btn:disabled { opacity: .45; }

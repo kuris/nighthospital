@@ -51,9 +51,9 @@ window.CCTV = (() => {
     $('#btn-cctv-zoom')?.addEventListener('click', toggleZoom);
     $('#btn-cctv-map')?.addEventListener('click', openMap);
     $('#cctv-bright')?.addEventListener('input', e => {
-      brightness = Number(e.target.value) || 100;
+      brightness = Number(e.target.value) || 108;
       const wrap = $('#cctv-img-wrap');
-      if (wrap) wrap.style.filter = `brightness(${brightness}%) contrast(112%) saturate(78%) blur(0.4px)`;
+      if (wrap) wrap.style.filter = `brightness(${brightness}%) contrast(110%) saturate(82%)`;
     });
   }
 
@@ -70,8 +70,8 @@ window.CCTV = (() => {
     currentHourMin = '22:00';
     powerOn = true;
     zoomed = false;
-    brightness = 100;
-    const br = $('#cctv-bright'); if (br) br.value = '100';
+    brightness = 108;
+    const br = $('#cctv-bright'); if (br) br.value = '108';
     activeAnomalies = {};
     resolvedIds = new Set();
     lockedCams = new Set();
@@ -93,17 +93,52 @@ window.CCTV = (() => {
     ts.textContent = `${currentDateStr} ${currentHourMin}:${sec}`;
   }
 
+  const ZONE_GROUPS = {
+    general: [
+      { label: '외부 · 1층', ids: ['g_er', 'g_admin'] },
+      { label: '입원 병동', ids: ['g_ward2', 'g_ward3', 'g_ward4'] },
+      { label: '진단 · 이동', ids: ['g_xray', 'g_elev', 'g_base'] }
+    ],
+    university: [
+      { label: '원내 공용 · 행정', ids: ['u_lobby', 'u_er', 'u_admin'] },
+      { label: '진료 · 병동', ids: ['u_icu', 'u_or', 'u_rad', 'u_wardA', 'u_wardB'] },
+      { label: '기록 · 연구', ids: ['u_mis', 'u_rec', 'u_lab'] },
+      { label: '지하 · 통제구역', ids: ['u_tunnel', 'u_morgue', 'u_stelev', 'u_ctrl', 'u_closed'] }
+    ]
+  };
+
+  function renderChannelBtn(ch) {
+    const hasAnom = !!activeAnomalies[ch.id] && !resolvedIds.has(activeAnomalies[ch.id].id);
+    const isActive = ch.id === currentCam;
+    const isLocked = lockedCams.has(ch.id);
+    return `<button class="cctv-ch ${isActive ? 'active' : ''} ${hasAnom ? 'alert' : ''} ${isLocked ? 'locked' : ''}" data-cam="${ch.id}" type="button">
+      <span>${ch.code}</span><small>${ch.name}</small>${isLocked ? ' 🔒' : ''}
+    </button>`;
+  }
+
   function renderChannels() {
     const box = $('#cctv-channels');
     if (!box) return;
-    box.innerHTML = visibleChannels.map(ch => {
-      const hasAnom = !!activeAnomalies[ch.id] && !resolvedIds.has(activeAnomalies[ch.id].id);
-      const isActive = ch.id === currentCam;
-      const isLocked = lockedCams.has(ch.id);
-      return `<button class="cctv-ch ${isActive ? 'active' : ''} ${hasAnom ? 'alert' : ''} ${isLocked ? 'locked' : ''}" data-cam="${ch.id}">
-        <span>${ch.code}</span><small>${ch.name}</small>${isLocked ? ' 🔒' : ''}
-      </button>`;
-    }).join('');
+    const activeCam = visibleChannels.find(c => c.id === currentCam) || visibleChannels[0];
+    const hospitalId = activeCam ? activeCam.hospital : 'clinic';
+    const activeBanner = activeCam
+      ? `<div class="cctv-active-bar" id="cctv-active-bar">현재 선택: <b>${activeCam.code} · ${activeCam.name}</b></div>`
+      : '';
+    const groups = ZONE_GROUPS[hospitalId];
+    if (groups) {
+      box.classList.add('grouped');
+      box.innerHTML = activeBanner + groups.map(g => {
+        const cams = g.ids.map(id => visibleChannels.find(c => c.id === id)).filter(Boolean);
+        if (!cams.length) return '';
+        return `<div class="cctv-zone">
+          <div class="cctv-zone-title">${g.label}</div>
+          <div class="cctv-zone-grid">${cams.map(renderChannelBtn).join('')}</div>
+        </div>`;
+      }).join('');
+    } else {
+      box.classList.remove('grouped');
+      box.innerHTML = activeBanner + `<div class="cctv-zone-grid">${visibleChannels.map(renderChannelBtn).join('')}</div>`;
+    }
     box.querySelectorAll('.cctv-ch').forEach(b => b.addEventListener('click', () => {
       Sound.resume(); Sound.cctvSwitch();
       currentCam = b.dataset.cam;
@@ -126,7 +161,7 @@ window.CCTV = (() => {
 
     if (wrap) {
       wrap.classList.toggle('zoomed', zoomed);
-      wrap.style.filter = `brightness(${brightness}%) contrast(112%) saturate(78%) blur(0.4px)`;
+      wrap.style.filter = `brightness(${brightness}%) contrast(110%) saturate(82%)`;
       wrap.innerHTML = svgFallback(cam);
       const im = new Image();
       im.onload = () => {

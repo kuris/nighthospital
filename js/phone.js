@@ -5,6 +5,7 @@ window.Comms = (() => {
   let activeCall = null;
   let activePA = null;
   let activeBells = [];
+  let currentHospital = 'clinic';
   let callHandler = null;
   let paHandler = null;
   let bellHandler = null;
@@ -25,11 +26,13 @@ window.Comms = (() => {
   }
 
   function resetForDay(hospitalId) {
+    currentHospital = hospitalId || 'clinic';
+    if (Sound.stopPhoneAll) Sound.stopPhoneAll();
     activeCall = null;
     activePA = null;
     activeBells = [];
     const callbox = $('#callbell-box');
-    if (callbox) callbox.hidden = hospitalId === 'clinic';
+    if (callbox) callbox.hidden = currentHospital === 'clinic';
     renderPhone();
     renderPA();
     renderBells();
@@ -37,36 +40,61 @@ window.Comms = (() => {
   }
 
   function incomingCall(callObj) {
-    activeCall = Object.assign({ answered: false }, callObj);
-    Sound.phoneRing();
+    activeCall = Object.assign({ answered: false, _finishing: false }, callObj);
+    if (Sound.startPhoneRing) Sound.startPhoneRing(currentHospital);
+    else Sound.phoneRing(currentHospital);
     renderPhone();
     updateBadges();
   }
 
   function answerCall() {
-    if (!activeCall) return;
-    Sound.click();
+    if (!activeCall || activeCall.answered || activeCall._finishing) return;
+    Sound.resume();
     activeCall.answered = true;
-    if (activeCall.eerie) Sound.eerie();
-    if (activeCall.voice && window.Voice) Voice.play(activeCall.id, activeCall.voice, { priority: 3 });
+    const callRef = activeCall;
+    if (Sound.phonePickup) Sound.phonePickup(currentHospital);
+    else Sound.click();
+    if (Sound.setDuck) Sound.setDuck(true, 'phone');
+    if (callRef.eerie) Sound.eerie();
+    if (callRef.voice && window.Voice) {
+      setTimeout(() => {
+        if (activeCall === callRef && activeCall.answered && !activeCall._finishing) {
+          Voice.play(callRef.id, callRef.voice, { priority: 3 });
+        }
+      }, 130);
+    }
     renderPhone();
   }
 
   function finishCall(actionKey) {
-    if (!activeCall) return;
+    if (!activeCall || activeCall._finishing) return;
+    activeCall._finishing = true;
     const c = activeCall;
     activeCall = null;
-    Sound.click();
-    if (c.voice && window.Voice) Voice.stop(false);
+    if (actionKey === 'ignore') {
+      if (Sound.stopPhoneAll) Sound.stopPhoneAll();
+      else if (Sound.stopPhoneRing) Sound.stopPhoneRing();
+    } else {
+      if (Sound.phoneHangup) Sound.phoneHangup(currentHospital);
+      else Sound.click();
+    }
+    if (Sound.setDuck) Sound.setDuck(false, 'phone');
+    if (c.voice && window.Voice) {
+      if (Voice.stopById) Voice.stopById(c.id);
+      else Voice.stop(false);
+    }
     renderPhone();
     updateBadges();
     if (callHandler) callHandler(c, actionKey);
   }
 
   function dialInternal(target) {
-    Sound.resume(); Sound.click();
+    Sound.resume();
     if (window.GameCommsDial) {
       const msg = window.GameCommsDial(target);
+      const isBusy = /무응답|통화\s*중|연결.*실패|응답.*없/.test(String(msg));
+      if (Sound.phoneDial) Sound.phoneDial(currentHospital, isBusy);
+      else Sound.click();
       const disp = $('#phone-display');
       if (disp) disp.innerHTML = `<p><b>[내선 발신]</b> ${msg}</p>`;
     }
@@ -145,7 +173,7 @@ window.Comms = (() => {
 
     box?.classList.add('ringing');
     topBtn?.classList.add('alert');
-    if (status) status.textContent = `수신 중: ${activeCall.caller}`;
+    if (status) status.textContent = activeCall.answered ? `통화 중: ${activeCall.caller}` : `수신 중: ${activeCall.caller}`;
 
     if (!activeCall.answered) {
       disp.innerHTML = `<p>📞 <b>발신: ${activeCall.caller}</b><br><small>전화벨이 울리고 있습니다...</small></p>`;
@@ -186,11 +214,26 @@ window.Comms = (() => {
       return;
     }
     list.innerHTML = activeBells.map(b => {
+      const floorMatch = String(b.room || '').match(/^(\d)/);
+      const zoneTag = floorMatch ? `${floorMatch[1]}층 병동` : '병동';
       if (b.resolved) {
-        return `<div class="bell-item done"><span>🔔 ${b.room} (${b.patient})</span><small>${b.mode === 'report' ? '이상현상 보고됨' : '정상 응답'}</small></div>`;
+        return `<div class="bell-item done">
+          <div class="bell-meta">
+            <span class="bell-loc">${zoneTag}</span>
+            <b>🔔 ${b.room}</b> · <small>${b.patient}</small>
+          </div>
+          <span class="bell-status read">${b.mode === 'report' ? '확인됨 · 이상 보고' : '확인됨 · 정상 응답'}</span>
+        </div>`;
       }
       return `<div class="bell-item ringing">
-        <div><b>🔔 ${b.room}</b> · <small>${b.patient}</small><div class="muted">${b.text}</div></div>
+        <div class="bell-info">
+          <div class="bell-meta">
+            <span class="bell-loc">${zoneTag}</span>
+            <b>🔔 ${b.room}</b> · <small>${b.patient}</small>
+            <span class="bell-status unread">미확인</span>
+          </div>
+          <div class="muted">${b.text}</div>
+        </div>
         <div class="bell-btns">
           <button class="btn small" data-bell-ok="${b.id}">정상 응답</button>
           <button class="btn small" data-bell-rep="${b.id}">⚠ 이상 보고</button>

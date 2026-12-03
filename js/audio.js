@@ -9,16 +9,19 @@ window.Sound = (() => {
   let clockTimer = null, nightEventTimer = null, rainSrc = null, fluoOsc = null;
   let noiseBuf = null, brownBuf = null;
   let mirrorNodes = null, lastHeartAt = 0, lastHoverAt = 0;
-  let bgmEl = null, bgmTrack = null, bgmFadeTimer = null;
+  let bgmEl = null, bgmTrack = null, bgmKey = null, bgmFadeTimer = null;
   let bgmDuck = false, bgmVol = 0.85, sfxVol = 0.85;
+  const duckSources = new Set();
 
   function bgmTargetVol() {
     if (muted || !ambientOn) return 0;
     const base = Math.max(0, Math.min(1, volume * bgmVol * 0.28));
     return bgmDuck ? base * 0.3 : base;
   }
-  function setDuck(active) {
-    bgmDuck = !!active;
+  function setDuck(active, source = 'voice') {
+    if (active) duckSources.add(source);
+    else duckSources.delete(source);
+    bgmDuck = duckSources.size > 0;
     if (bgmEl) fadeBgmTo(bgmTargetVol(), bgmDuck ? 250 : 600);
   }
   function setBgmVolume(v) {
@@ -46,31 +49,57 @@ window.Sound = (() => {
       }
     }, 40);
   }
-  function playBGM(track) {
+  function playBGM(track, fallbackTrack = null, keyOverride = null) {
     if (!track) return;
-    if (bgmTrack === track && bgmEl) {
+    const reqKey = keyOverride || track;
+    if (bgmKey === reqKey && bgmEl) {
       if (bgmEl.paused) bgmEl.play().catch(() => {});
       fadeBgmTo(bgmTargetVol(), 500);
       return;
     }
     stopBGM(true);
+    bgmKey = reqKey;
     bgmTrack = track;
     try {
       const a = new Audio('assets/audio/' + track + '.mp3');
       a.loop = true;
       a.volume = 0;
       bgmEl = a;
+      let fellBack = false;
+      const tryFallback = () => {
+        if (fellBack || bgmEl !== a) return;
+        fellBack = true;
+        if (fallbackTrack && fallbackTrack !== track) {
+          bgmTrack = fallbackTrack;
+          const fb = new Audio('assets/audio/' + fallbackTrack + '.mp3');
+          fb.loop = true;
+          fb.volume = 0;
+          bgmEl = fb;
+          fb.play().then(() => {
+            if (bgmEl === fb) fadeBgmTo(bgmTargetVol(), 700);
+          }).catch(() => {});
+        }
+      };
+      a.addEventListener('error', tryFallback, { once: true });
       a.play().then(() => {
         if (bgmEl === a) fadeBgmTo(bgmTargetVol(), 900);
-      }).catch(() => {});
+      }).catch(err => {
+        if (err && err.name !== 'NotAllowedError') tryFallback();
+      });
     } catch (e) {}
+  }
+  function playDayBGM(dayId, hospitalBgm) {
+    const n = String(Math.max(1, Math.min(15, Number(dayId) || 1))).padStart(2, '0');
+    const dayTrack = `bgm_day_${n}`;
+    playBGM(dayTrack, hospitalBgm || 'bgm_clinic', `day_${n}`);
   }
   function stopBGM(immediate = false) {
     clearInterval(bgmFadeTimer);
-    if (!bgmEl) { bgmTrack = null; return; }
+    if (!bgmEl) { bgmTrack = null; bgmKey = null; return; }
     const old = bgmEl;
     bgmEl = null;
     bgmTrack = null;
+    bgmKey = null;
     if (immediate) {
       try { old.pause(); old.src = ''; } catch (e) {}
       return;
@@ -263,13 +292,160 @@ window.Sound = (() => {
     tone(1800, 0.03, 'square', 0.05, 0, sfxBus, 600);
   }
 
-  function phoneRing() {
+  let phoneRingTimer = null;
+  let phoneDialTimers = [];
+  let activePhoneAudio = new Set();
+
+  function playSfxFile(name, volScale = 0.7, onFail = null) {
+    if (muted) return null;
+    try {
+      const a = new Audio(`assets/audio/sfx/${name}.mp3`);
+      a.volume = Math.max(0, Math.min(1, volume * sfxVol * volScale));
+      activePhoneAudio.add(a);
+      const cleanup = () => activePhoneAudio.delete(a);
+      a.addEventListener('ended', cleanup, { once: true });
+      a.addEventListener('error', () => {
+        cleanup();
+        if (onFail) onFail();
+      }, { once: true });
+      const p = a.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(err => {
+          cleanup();
+          if (err && err.name !== 'NotAllowedError' && onFail) onFail();
+        });
+      }
+      return a;
+    } catch (e) {
+      if (onFail) onFail();
+      return null;
+    }
+  }
+
+  function stopPhoneAudio() {
+    activePhoneAudio.forEach(a => {
+      try { a.pause(); a.src = ''; } catch (e) {}
+    });
+    activePhoneAudio.clear();
+  }
+
+  function stopPhoneRing() {
+    if (phoneRingTimer) {
+      clearTimeout(phoneRingTimer);
+      phoneRingTimer = null;
+    }
+    stopPhoneAudio();
+  }
+
+  function stopPhoneDial() {
+    phoneDialTimers.forEach(t => clearTimeout(t));
+    phoneDialTimers = [];
+  }
+
+  function stopPhoneAll() {
+    stopPhoneRing();
+    stopPhoneDial();
+    stopPhoneAudio();
+    setDuck(false, 'phone');
+  }
+
+  function phoneRingSynth(hospitalId = 'clinic') {
     if (!ctx || muted) return;
-    // 2003 한국 유선전화 따르릉 (이중 톤 펄스)
-    for (let i = 0; i < 6; i++) {
-      const d = i * 0.07;
-      tone(1050, 0.045, 'triangle', 0.11, d, revBus);
-      tone(1320, 0.045, 'triangle', 0.09, d + 0.02, revBus);
+    const burst = (offset) => {
+      if (hospitalId === 'university') {
+        for (let i = 0; i < 3; i++) {
+          const d = offset + i * 0.08;
+          tone(1180, 0.055, 'sine', 0.075, d, revBus);
+          tone(1560, 0.055, 'sine', 0.055, d + 0.02, revBus);
+        }
+      } else if (hospitalId === 'general') {
+        for (let i = 0; i < 4; i++) {
+          const d = offset + i * 0.065;
+          tone(i % 2 === 0 ? 1420 : 1760, 0.05, 'triangle', 0.085, d, revBus);
+        }
+      } else {
+        for (let i = 0; i < 4; i++) {
+          const d = offset + i * 0.065;
+          tone(980, 0.045, 'triangle', 0.095, d, revBus);
+          tone(1240, 0.045, 'triangle', 0.075, d + 0.02, revBus);
+        }
+      }
+    };
+    burst(0);
+    burst(0.42);
+  }
+
+  function phoneRing(hospitalId = 'clinic') {
+    if (muted) return;
+    const fileMap = {
+      clinic: 'phone_ring_clinic',
+      general: 'phone_ring_general',
+      university: 'phone_ring_university'
+    };
+    playSfxFile(fileMap[hospitalId] || 'phone_ring_clinic', 0.52, () => phoneRingSynth(hospitalId));
+  }
+
+  function startPhoneRing(hospitalId = 'clinic') {
+    stopPhoneRing();
+    phoneRing(hospitalId);
+    const loop = () => {
+      if (!phoneRingTimer) return;
+      phoneRing(hospitalId);
+      phoneRingTimer = setTimeout(loop, 2800);
+    };
+    phoneRingTimer = setTimeout(loop, 2800);
+  }
+
+  function phonePickup(hospitalId = 'clinic') {
+    stopPhoneRing();
+    if (muted) return;
+    // 기계식 수화기 들기 클릭 + 오픈소스 선로 접점음
+    if (ctx) {
+      if (hospitalId === 'university') tone(1450, 0.035, 'sine', 0.06, 0, sfxBus, 900);
+      else if (hospitalId === 'general') tone(280, 0.055, 'triangle', 0.09, 0, sfxBus, 120);
+      else tone(180, 0.065, 'sine', 0.13, 0, sfxBus, 85);
+    }
+    playSfxFile('phone_pickup', 0.4, () => {
+      if (ctx) noise(0.09, 1600, 1.1, 0.035, 0.04, 'bandpass', sfxBus);
+    });
+  }
+
+  function phoneDial(hospitalId = 'clinic', busyOrUnanswered = false) {
+    stopPhoneDial();
+    if (muted) return;
+    phonePickup(hospitalId);
+    const dialT = setTimeout(() => {
+      playSfxFile('phone_dial_key', 0.48, () => {
+        if (ctx) tone(697, 0.06, 'sine', 0.06, 0, sfxBus);
+      });
+    }, 140);
+    phoneDialTimers.push(dialT);
+
+    const ringT = setTimeout(() => {
+      playSfxFile('phone_ringback', 0.45, () => {
+        if (ctx) { tone(440, 0.25, 'sine', 0.06, 0, sfxBus); tone(480, 0.25, 'sine', 0.05, 0, sfxBus); }
+      });
+      if (busyOrUnanswered) {
+        const busyT = setTimeout(() => {
+          playSfxFile('phone_busy', 0.48, () => {
+            if (ctx) { tone(480, 0.14, 'sine', 0.06, 0, sfxBus); tone(620, 0.14, 'sine', 0.06, 0.2, sfxBus); }
+          });
+        }, 550);
+        phoneDialTimers.push(busyT);
+      }
+    }, 520);
+    phoneDialTimers.push(ringT);
+  }
+
+  function phoneHangup(hospitalId = 'clinic') {
+    stopPhoneAll();
+    if (muted) return;
+    playSfxFile('phone_hangup', 0.5, () => {
+      if (ctx) tone(140, 0.06, 'sine', 0.11, 0, sfxBus, 55);
+    });
+    if (ctx) {
+      const snapFreq = hospitalId === 'university' ? 1250 : 950;
+      tone(snapFreq, 0.04, 'triangle', 0.08, 0.09, sfxBus, 320);
     }
   }
 
@@ -530,6 +706,7 @@ window.Sound = (() => {
 
   function stopAmbient() {
     stopTitleAmbient();
+    stopPhoneAll();
     ambientRunning = false;
     clearTimeout(clockTimer);
     clearTimeout(nightEventTimer);
@@ -540,7 +717,7 @@ window.Sound = (() => {
 
   function setMuted(m) {
     muted = !!m;
-    if (muted) stopMirrorHum();
+    if (muted) { stopMirrorHum(); stopPhoneRing(); }
     if (master && ctx) master.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.04);
     if (bgmEl) fadeBgmTo(bgmTargetVol(), 120);
     if (window.Voice) Voice.setMuted(muted);
@@ -560,11 +737,11 @@ window.Sound = (() => {
   return {
     resume, click, hover, paper, paperSoft, bookFlip, cardClack, docInteract,
     stamp, knock, footstepsExit, slipperDrag, abacus, voiceBlip,
-    cctvSwitch, phoneRing, paChime, schoolBell, pianoNote, basketball,
+    cctvSwitch, phoneRing, startPhoneRing, stopPhoneRing, phonePickup, phoneDial, phoneHangup, stopPhoneAll, paChime, schoolBell, pianoNote, basketball,
     callBell, xraySnap, monitorBeep, elevatorDing, wheelchairRoll, stethoscopeHeart,
     reveal, startMirrorHum, updateMirrorProximity, stopMirrorHum, heartbeat,
     eerie, yokaiReveal, wrong, good, coin, loreUnlock, gong, endingTheme,
-    startAmbient, stopAmbient, startTitleAmbient, stopTitleAmbient, playBGM, stopBGM, setDuck, setBgmVolume, setSfxVolume, setMuted, setAmbient, setVolume, vibrate,
+    startAmbient, stopAmbient, startTitleAmbient, stopTitleAmbient, playBGM, playDayBGM, stopBGM, setDuck, setBgmVolume, setSfxVolume, setMuted, setAmbient, setVolume, vibrate,
     get muted() { return muted; },
     get ambientOn() { return ambientOn; },
     get volume() { return volume; }

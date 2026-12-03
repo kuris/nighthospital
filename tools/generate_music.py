@@ -44,6 +44,99 @@ TRACKS = [
         "out": "assets/audio/bgm_ending_true.mp3",
         "seed": 4205,
         "style": "pure instrumental, no vocals, no singing, no speech, melancholic solo piano, soft ambient pads, emotional ending"
+    },
+    # DAY 01~03: 1차 은목의원
+    {
+        "id": "bgm_day_01",
+        "out": "assets/audio/bgm_day_01.mp3",
+        "seed": 4301,
+        "style": "pure instrumental, no vocals, no singing, no speech, minimalist quiet solo piano, gentle ticking clock, worn old clinic midnight"
+    },
+    {
+        "id": "bgm_day_02",
+        "out": "assets/audio/bgm_day_02.mp3",
+        "seed": 4302,
+        "style": "pure instrumental, no vocals, no singing, no speech, quiet solo piano, soft room tone, ticking clock, empty wooden waiting room"
+    },
+    {
+        "id": "bgm_day_03",
+        "out": "assets/audio/bgm_day_03.mp3",
+        "seed": 4303,
+        "style": "pure instrumental, no vocals, no singing, no speech, quiet solo piano with slightly detuned dissonant notes, unsettling stillness"
+    },
+    # DAY 04~08: 2차 은목종합병원
+    {
+        "id": "bgm_day_04",
+        "out": "assets/audio/bgm_day_04.mp3",
+        "seed": 4304,
+        "style": "pure instrumental, no vocals, no singing, no speech, cold minimal dark ambient, steady mechanical pulse, fluorescent hum"
+    },
+    {
+        "id": "bgm_day_05",
+        "out": "assets/audio/bgm_day_05.mp3",
+        "seed": 4305,
+        "style": "pure instrumental, no vocals, no singing, no speech, cold dark ambient, steady metallic pulse, low bass tension"
+    },
+    {
+        "id": "bgm_day_06",
+        "out": "assets/audio/bgm_day_06.mp3",
+        "seed": 4306,
+        "style": "pure instrumental, no vocals, no singing, no speech, cold dark ambient, stuttering irregular pulse, metallic resonance, uneasy pauses"
+    },
+    {
+        "id": "bgm_day_07",
+        "out": "assets/audio/bgm_day_07.mp3",
+        "seed": 4307,
+        "style": "pure instrumental, no vocals, no singing, no speech, dark ambient industrial hum, off-beat erratic pulse, cold hospital corridor"
+    },
+    {
+        "id": "bgm_day_08",
+        "out": "assets/audio/bgm_day_08.mp3",
+        "seed": 4308,
+        "style": "pure instrumental, no vocals, no singing, no speech, fractured dark ambient, broken rhythm, deep ominous sub bass, eerie silence"
+    },
+    # DAY 09~15: 3차 은목대학교 의료원
+    {
+        "id": "bgm_day_09",
+        "out": "assets/audio/bgm_day_09.mp3",
+        "seed": 4309,
+        "style": "pure instrumental, no vocals, no singing, no speech, orderly dark ambient, crisp minimal synth pulse, control room hum, cold strings"
+    },
+    {
+        "id": "bgm_day_10",
+        "out": "assets/audio/bgm_day_10.mp3",
+        "seed": 4310,
+        "style": "pure instrumental, no vocals, no singing, no speech, minimal dark ambient, sparse synth pulse, fading high pad, deep control room drone"
+    },
+    {
+        "id": "bgm_day_11",
+        "out": "assets/audio/bgm_day_11.mp3",
+        "seed": 4311,
+        "style": "pure instrumental, no vocals, no singing, no speech, minimal dark ambient, reduced pulse, cold bass drone, distant metallic echo"
+    },
+    {
+        "id": "bgm_day_12",
+        "out": "assets/audio/bgm_day_12.mp3",
+        "seed": 4312,
+        "style": "pure instrumental, no vocals, no singing, no speech, deep cold bass drone, sparse distant chimes, empty monitoring room"
+    },
+    {
+        "id": "bgm_day_13",
+        "out": "assets/audio/bgm_day_13.mp3",
+        "seed": 4313,
+        "style": "pure instrumental, no vocals, no singing, no speech, low frequency industrial hum, near-silent tension, faint dissonant string harmonic"
+    },
+    {
+        "id": "bgm_day_14",
+        "out": "assets/audio/bgm_day_14.mp3",
+        "seed": 4314,
+        "style": "pure instrumental, no vocals, no singing, no speech, near-silent dark ambient, faint distant piano motif, ominous stillness"
+    },
+    {
+        "id": "bgm_day_15",
+        "out": "assets/audio/bgm_day_15.mp3",
+        "seed": 4315,
+        "style": "pure instrumental, no vocals, no singing, no speech, dark ambient solo piano motif warped and echoing, melancholic dissonant strings, haunting finale"
     }
 ]
 

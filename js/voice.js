@@ -86,6 +86,22 @@ window.Voice = (() => {
     setDuck(false);
   }
 
+  function stopById(id) {
+    if (!id) return;
+    queue = queue.filter(q => q.id !== id);
+    if (current && current.id === id) {
+      const a = current.audio;
+      current = null;
+      try { a.pause(); a.src = ''; } catch (e) {}
+      if (queue.length > 0 && enabled && !muted) {
+        const next = queue.shift();
+        playClip(next.id, next.url, { priority: next.priority, once: next.once });
+      } else {
+        setDuck(false);
+      }
+    }
+  }
+
   function resetSession() {
     stop(true);
     playedIds.clear();
@@ -108,7 +124,7 @@ window.Voice = (() => {
   }
 
   return {
-    play, stop, resetSession, setEnabled, setVolume, setMuted,
+    play, stop, stopById, resetSession, setEnabled, setVolume, setMuted,
     get enabled() { return enabled; },
     get volume() { return volume; }
   };

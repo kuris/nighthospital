@@ -36,14 +36,18 @@ window.MedTools = (() => {
 
     const canDual = hospitalId !== 'clinic' && xr.dual;
     box.innerHTML = `
-      <div class="xray-shell">
+      <div class="xray-shell ${hospitalId === 'clinic' ? 'xray-basic' : 'xray-dual-mode'}">
         <div class="xray-head">
-          <div><b>🩻 ${xr.label}</b> <small class="muted">필름을 드래그해 조명판 위에서 움직이세요</small></div>
+          <div><b>🩻 ${xr.label}</b> <small class="muted">${hospitalId === 'clinic' ? '기초 조명판 · 필름을 좌우로 밀어 확인' : '이중 필름 비교 · 드래그하여 중첩 확인'}</small></div>
           <div class="xray-btns">
-            ${canDual ? `<button class="btn small ${xrayDualOn ? 'primary' : ''}" id="btn-xray-dual">1994 필름 겹치기</button>` : ''}
+            ${canDual ? `<button class="btn small ${xrayDualOn ? 'primary' : ''}" id="btn-xray-dual">${xrayDualOn ? '1994 필름: ON' : '1994 필름: OFF'}</button>` : ''}
             <button class="btn small" id="btn-xray-reset">위치 초기화</button>
           </div>
         </div>
+        ${canDual ? `<div class="xray-slot-bar">
+          <span class="xray-slot on">현재 필름: <b>ON</b></span>
+          <span class="xray-slot ${xrayDualOn ? 'on' : 'off'}">1994 비교 필름: <b>${xrayDualOn ? 'ON' : 'OFF'}</b></span>
+        </div>` : ''}
         <div class="xray-lightbox" id="xray-lightbox">
           <div class="xray-grid"></div>
           <div class="xray-film" id="xray-film" style="transform:translate(${xrayOffset.x}px,${xrayOffset.y}px)">
@@ -52,6 +56,7 @@ window.MedTools = (() => {
               <ellipse cx="130" cy="118" rx="64" ry="76" fill="none" stroke="#bae6fd" stroke-width="5" opacity=".45"/>
               <line x1="130" y1="30" x2="130" y2="230" stroke="#e0f2fe" stroke-width="8" stroke-dasharray="10 6" opacity=".5"/>
               <path d="M72,82 Q130,68 188,82 M68,108 Q130,94 192,108 M70,134 Q130,120 190,134 M78,160 Q130,146 182,160" fill="none" stroke="#bae6fd" stroke-width="4" opacity=".45"/>
+              ${xrayDualOn ? `<rect x="8" y="8" width="244" height="244" rx="6" fill="rgba(56,189,248,0.08)" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="6 4"/>` : ''}
               ${xr.anomalous && (!canDual || xrayDualOn) ? `
                 <g class="xray-anomaly-shape" opacity="${canDual ? '0.88' : '0.72'}">
                   <path d="M172,58 C186,52 198,66 194,96 C190,120 176,128 166,112 Z" fill="#38bdf8" opacity=".45"/>
@@ -135,24 +140,26 @@ window.MedTools = (() => {
       <div class="pacs-shell">
         <div class="pacs-head">
           <b>🧠 PACS · ${study.patient}</b>
-          <span id="pacs-slice-lbl">SLICE 1 / ${study.slices}</span>
+          <span class="pacs-hud-readout" id="pacs-slice-lbl">SLICE 1 / ${study.slices} · B:100% C:100%</span>
         </div>
-        <div class="pacs-viewport" id="pacs-viewport">
-          <svg viewBox="0 0 280 220" class="pacs-svg" id="pacs-svg">
-            <rect width="280" height="220" fill="#04080a"/>
-            <ellipse cx="140" cy="110" rx="78" ry="86" fill="#0d1b22" stroke="#38bdf8" stroke-width="2" opacity=".55"/>
-            <ellipse cx="140" cy="110" rx="52" ry="60" fill="#132a36" stroke="#7dd3fc" stroke-width="1.5" opacity=".4"/>
-            <g id="pacs-secret" opacity="0">
-              <rect x="75" y="70" width="130" height="80" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <text x="140" y="106" text-anchor="middle" fill="#4ade80" font-size="13" font-family="monospace">1994 CLOSED WARD</text>
-              <text x="140" y="126" text-anchor="middle" fill="#4ade80" font-size="11" font-family="monospace">407 · ICU-3 LINKED</text>
-            </g>
-          </svg>
-        </div>
-        <div class="pacs-controls">
-          <label>슬라이스 <input type="range" id="pacs-slice" min="1" max="${study.slices}" value="1"></label>
-          <label>밝기 <input type="range" id="pacs-bright" min="40" max="150" value="100"></label>
-          <label>대비 <input type="range" id="pacs-contrast" min="40" max="160" value="100"></label>
+        <div class="pacs-workspace">
+          <div class="pacs-viewport" id="pacs-viewport">
+            <svg viewBox="0 0 280 220" class="pacs-svg" id="pacs-svg">
+              <rect width="280" height="220" fill="#04080a"/>
+              <ellipse cx="140" cy="110" rx="78" ry="86" fill="#0d1b22" stroke="#38bdf8" stroke-width="2" opacity=".55"/>
+              <ellipse cx="140" cy="110" rx="52" ry="60" fill="#132a36" stroke="#7dd3fc" stroke-width="1.5" opacity=".4"/>
+              <g id="pacs-secret" opacity="0">
+                <rect x="75" y="70" width="130" height="80" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="140" y="106" text-anchor="middle" fill="#4ade80" font-size="13" font-family="monospace">1994 CLOSED WARD</text>
+                <text x="140" y="126" text-anchor="middle" fill="#4ade80" font-size="11" font-family="monospace">407 · ICU-3 LINKED</text>
+              </g>
+            </svg>
+          </div>
+          <div class="pacs-controls">
+            <label><span>슬라이스 <b id="pacs-val-slice">1/${study.slices}</b></span><input type="range" id="pacs-slice" min="1" max="${study.slices}" value="1"></label>
+            <label><span>밝기 <b id="pacs-val-bright">100%</b></span><input type="range" id="pacs-bright" min="40" max="150" value="100"></label>
+            <label><span>대비 <b id="pacs-val-contrast">100%</b></span><input type="range" id="pacs-contrast" min="40" max="160" value="100"></label>
+          </div>
         </div>
         <div class="pacs-foot" id="pacs-status">슬라이스 이동 및 밝기·대비 조절로 숨겨진 레이어를 확인하세요.</div>
       </div>`;
@@ -161,7 +168,10 @@ window.MedTools = (() => {
       const svg = $('#pacs-svg');
       const sec = $('#pacs-secret');
       const lbl = $('#pacs-slice-lbl');
-      if (lbl) lbl.textContent = `SLICE ${slice} / ${study.slices}`;
+      if (lbl) lbl.textContent = `SLICE ${slice} / ${study.slices} · B:${bright}% C:${contrast}%`;
+      const vs = $('#pacs-val-slice'); if (vs) vs.textContent = `${slice}/${study.slices}`;
+      const vb = $('#pacs-val-bright'); if (vb) vb.textContent = `${bright}%`;
+      const vc = $('#pacs-val-contrast'); if (vc) vc.textContent = `${contrast}%`;
       if (svg) svg.style.filter = `brightness(${bright}%) contrast(${contrast}%)`;
       const isTarget = slice === study.targetSlice && (bright <= 85 || contrast <= 85);
       if (sec) sec.setAttribute('opacity', isTarget ? '0.95' : '0');
@@ -188,22 +198,25 @@ window.MedTools = (() => {
     const orLogs = dayData.orLogs || [];
     const morgueLogs = dayData.morgueLogs || [];
 
+    const isUniv = hospitalId === 'university';
     box.innerHTML = `
-      <div class="emr-shell">
-        <div class="emr-head">
-          <b>💻 ${hospitalId === 'university' ? '통합 EMR · 중앙관제 시스템' : '구형 OCS / 입퇴원 조회'}</b>
-          <input type="search" id="emr-search" placeholder="이름·등록번호·병실 검색..." class="emr-input">
+      <div class="emr-shell ${isUniv ? 'emr-univ' : 'ocs-general'}">
+        <div class="emr-section">
+          <div class="emr-head">
+            <b>${isUniv ? '💻 통합 EMR · 환자·직원 DB' : '🖥 [OCS-2004] 입퇴원·병실 단말'}</b>
+            <input type="search" id="emr-search" placeholder="이름·등록번호·병실 검색..." class="emr-input">
+          </div>
+          <div class="emr-body" id="emr-list"></div>
         </div>
-        <div class="emr-body" id="emr-list"></div>
-        ${vitals.length ? `<div class="emr-sub"><h4>📈 중앙 생체 신호 모니터</h4>${vitals.map(v => `
+        ${vitals.length ? `<div class="emr-section emr-sub"><h4>📈 중앙 생체 신호 모니터 <span class="sec-cnt">${vitals.length}</span></h4>${vitals.map(v => `
           <div class="vital-row ${v.anomalous ? 'anom' : ''}">
             <span><b>${v.room}</b> · ${v.patient}</span>
             <span>${v.status} (${v.updated})</span>
             ${v.anomalous ? `<button class="btn small" data-vital-rep="${v.room}">⚠ 이상 보고</button>` : ''}
           </div>`).join('')}</div>` : ''}
-        ${orLogs.length ? `<div class="emr-sub"><h4>🩺 수술실 출입 기록</h4>${orLogs.map(o => `
+        ${orLogs.length ? `<div class="emr-section emr-sub"><h4>🩺 수술실 출입 기록 <span class="sec-cnt">${orLogs.length}</span></h4>${orLogs.map(o => `
           <div class="vital-row ${o.anomalous ? 'anom' : ''}"><span><b>${o.room}</b> (${o.status})</span><span>${o.access}</span></div>`).join('')}</div>` : ''}
-        ${morgueLogs.length ? `<div class="emr-sub"><h4>⚰️ 지하 영안실 대장</h4>${morgueLogs.map(m => `
+        ${morgueLogs.length ? `<div class="emr-section emr-sub"><h4>⚰️ 지하 영안실 대장 <span class="sec-cnt">${morgueLogs.length}</span></h4>${morgueLogs.map(m => `
           <div class="vital-row anom"><span><b>${m.slot}</b> ${m.name}</span><span>${m.status} · ${m.note}</span></div>`).join('')}</div>` : ''}
       </div>`;
 

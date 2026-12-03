@@ -30,7 +30,18 @@
   let busy = false;
   let zTop = 20;
   let mirrorActive = false;
+  let compareMode = true;
+  let settleTransitioning = false;
+  let settleIsLast = false;
+  let storageWarned = false;
+  const ENABLE_SETTLE_INTERSTITIAL = false;
   const docs = {};
+
+  function notifyStorageUnavailable() {
+    if (storageWarned || (Store.isWritable && Store.isWritable())) return;
+    storageWarned = true;
+    toast('브라우저 저장이 제한되어 새로고침 시 이어하기가 불가능합니다. 현재 플레이는 계속할 수 있습니다.', '', 4200);
+  }
 
   const newState = (startDayIdx = 0) => ({
     dayIdx: startDayIdx,
@@ -246,6 +257,7 @@
     Sound.resume(); Sound.click();
     S = newState(clamp(dayIdx, 0, D.days.length - 1));
     Store.setSave(S);
+    notifyStorageUnavailable();
     showIntro();
   }
   function continueGame() {
@@ -259,7 +271,9 @@
   function showIntro() {
     const d = day();
     const h = hospitalOf(d.hospital);
-    Sound.playBGM(h.bgm || 'bgm_clinic');
+    if (Sound.stopPhoneAll) Sound.stopPhoneAll();
+    if (Sound.playDayBGM) Sound.playDayBGM(d.id, h.bgm || 'bgm_clinic');
+    else Sound.playBGM(h.bgm || 'bgm_clinic');
     $('#intro-hanja').textContent = `${h.name} · ${d.hanja}`;
     $('#intro-title').textContent = d.title;
     $('#intro-sub').textContent = `${d.date} · ${d.sub}`;
@@ -269,10 +283,32 @@
     show('screen-intro');
   }
 
+  const HOSP_BG = {
+    clinic: 'assets/img/backgrounds/bg_title_clinic.jpg',
+    general: 'assets/img/backgrounds/bg_title_general.jpg',
+    university: 'assets/img/backgrounds/bg_title_university.jpg'
+  };
+
   function startDay() {
     Sound.resume(); Sound.click();
     const d = day();
     const h = hospitalOf(d.hospital);
+    const scr = $('#screen-game');
+    if (scr) {
+      scr.dataset.hospital = d.hospital;
+      scr.classList.remove('hospital-clinic', 'hospital-general', 'hospital-university');
+      scr.classList.add('hospital-' + d.hospital);
+      const bgPath = HOSP_BG[d.hospital];
+      if (bgPath) {
+        const resolved = new URL(bgPath, document.baseURI).href;
+        const im = new Image();
+        im.onload = () => { if (scr.dataset.hospital === d.hospital) scr.style.setProperty('--hosp-bg-img', `url("${resolved}")`); };
+        im.onerror = () => { scr.style.removeProperty('--hosp-bg-img'); };
+        im.src = resolved;
+      } else {
+        scr.style.removeProperty('--hosp-bg-img');
+      }
+    }
     S.dayLog = { correct: 0, wrong: 0, anomalies: 0, newLore: [], newChars: [], newEvidence: [] };
     Rules.resetForDay();
     CCTV.resetForDay(d.hospital, d.date);
@@ -295,6 +331,9 @@
     $('#rules-panel').innerHTML = `<h4>📋 당직 수칙</h4>${Rules.listHTML(d, true)}`;
     switchMode('desk');
     updateTopbar();
+    lockStamps(true);
+    $('#speech-name').textContent = '당직 창구';
+    $('#speech-text').textContent = '방문객이 다가오는 중…';
     show('screen-game');
     loadVisitor();
   }
@@ -327,7 +366,10 @@
       return;
     }
     const v = d.visitors[S.visitorIdx];
-    cur = { v, asked: new Set(), decided: false };
+    cur = { v, asked: new Set(), decided: false, ready: false, checked: false };
+    lockStamps(true);
+    $('#speech-name').textContent = '당직 창구';
+    $('#speech-text').textContent = '방문객이 다가오는 중…';
     mirrorActive = false;
     $('#btn-mirror')?.classList.remove('active');
     $('#scene')?.classList.remove('mirror-on');
@@ -343,8 +385,10 @@
 
     // 초상화 렌더
     const pHuman = await portraitHTML(v, null);
+    if (!cur || cur.v.id !== v.id) return;
     $('#portrait-human').innerHTML = pHuman.html;
     const pTrue = await portraitHTML(v, v.form || (v.anomaly ? 'anomaly' : null));
+    if (!cur || cur.v.id !== v.id) return;
     $('#portrait-true').innerHTML = pTrue.html;
 
     say(v.title || v.name, v.lines || ['...']);
@@ -362,7 +406,33 @@
     (d.paEvents || []).filter(p => p.triggerAtVisitor === vNum).forEach(p => Comms.incomingPA(p));
     (d.callbellEvents || []).filter(b => b.triggerAtVisitor === vNum).forEach(b => Comms.incomingBell(b));
 
+    cur.ready = true;
     lockStamps(false);
+  }
+
+  function applyDeskLayout(surf) {
+    surf.classList.toggle('compare-grid', compareMode);
+    const cards = Object.values(docs);
+    if (compareMode) {
+      cards.forEach(node => {
+        node.style.left = '';
+        node.style.top = '';
+      });
+    } else {
+      const colW = Math.max(265, Math.floor((surf.clientWidth - 36) / 2));
+      cards.forEach((node, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        node.style.left = `${16 + col * colW}px`;
+        node.style.top = `${14 + row * 210}px`;
+      });
+    }
+    const hint = $('#desk-hint');
+    if (hint) {
+      hint.textContent = compareMode
+        ? '나란히 비교 모드 · [자유 배치]를 누르면 서류를 직접 끌어 놓을 수 있습니다'
+        : '서류를 끌어 나란히 놓고 대조하십시오 (탭 클릭 시 맨 앞으로)';
+    }
   }
 
   function renderDeskDocs(v) {
@@ -379,24 +449,39 @@
     if (v.chart) docDefs.push({ id: 'doc-chart', label: '📄 종이 차트', html: makeChartCard(v.chart) });
     if (v.wristband) docDefs.push({ id: 'doc-band', label: '📿 환자 팔찌', html: makeWristbandCard(v.wristband) });
 
-    tabs.innerHTML = docDefs.map((dd, i) => `<button class="desk-tab ${i === 0 ? 'active' : ''}" data-doc="${dd.id}">${dd.label}</button>`).join('');
+    tabs.innerHTML =
+      `<button class="desk-tab compare-toggle ${compareMode ? 'active' : ''}" id="btn-compare-mode" type="button">${compareMode ? '📋 나란히 고정 ON' : '🖐 자유 배치'}</button>` +
+      docDefs.map((dd, i) => `<button class="desk-tab ${i === 0 ? 'active' : ''}" data-doc="${dd.id}" type="button">${dd.label}</button>`).join('');
 
     docDefs.forEach((dd, i) => {
       const node = el('div', 'doc-card school-paper', dd.html);
       node.id = dd.id;
-      node.style.left = `${18 + i * 26}px`;
-      node.style.top = `${16 + i * 18}px`;
       node.style.zIndex = String(++zTop);
       makeDraggable(node);
       surf.appendChild(node);
       docs[dd.id] = node;
     });
+    applyDeskLayout(surf);
 
-    tabs.querySelectorAll('.desk-tab').forEach(b => b.addEventListener('click', () => {
+    $('#btn-compare-mode')?.addEventListener('click', () => {
+      Sound.resume(); Sound.click();
+      compareMode = !compareMode;
+      const btn = $('#btn-compare-mode');
+      if (btn) {
+        btn.classList.toggle('active', compareMode);
+        btn.textContent = compareMode ? '📋 나란히 고정 ON' : '🖐 자유 배치';
+      }
+      applyDeskLayout(surf);
+    });
+
+    tabs.querySelectorAll('.desk-tab[data-doc]').forEach(b => b.addEventListener('click', () => {
       Sound.resume(); Sound.paperSoft();
       const target = docs[b.dataset.doc];
-      if (target) target.style.zIndex = String(++zTop);
-      tabs.querySelectorAll('.desk-tab').forEach(x => x.classList.remove('active'));
+      if (target) {
+        target.style.zIndex = String(++zTop);
+        target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+      tabs.querySelectorAll('.desk-tab[data-doc]').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
     }));
 
@@ -558,14 +643,26 @@
   }
 
   async function judge(choice) {
-    if (busy || !cur || cur.decided) return;
+    if (busy || !cur || !cur.ready || cur.decided) return;
     Sound.resume();
     if (choice === 'check') {
       Sound.click();
-      toast('🔍 서류·팔찌·X-Ray·EMR 기록을 대조해 보세요.');
-      if (cur.v.id === 'v_d15_2') {
+      cur.checked = true;
+      const v = cur.v;
+      const doc = v.doc || {};
+      const reg = (day().registry || []).find(r => r.name === (doc.name || v.name) || (doc.regNo && r.regNo === doc.regNo));
+      const regSummary = reg
+        ? `명부 대조: ${reg.name} (${reg.regNo}) · ${reg.status}`
+        : '명부 대조: 당일 명부에서 일치하는 기록을 찾지 못했습니다.';
+      const wbSummary = v.wristband ? ` / 팔찌 NO.${v.wristband.regNo}` : '';
+      say('신원 재확인 결과', [
+        `${regSummary}${wbSummary}`,
+        '이제 하단의 [출입 허용], [출입 보류], [이상 징후 보고] 중 최종 판정을 선택하세요.'
+      ]);
+      toast(`🔍 ${regSummary} — 최종 판정 버튼을 눌러 진행하세요.`, reg ? '' : 'bad', 4200);
+      if (v.id === 'v_d15_2') {
         S.flags.preservedSelfRecord = true;
-        unlockEvidenceItem(cur.v.evidence);
+        unlockEvidenceItem(v.evidence);
         toast('📁 당직자 본인 기록을 별도로 보존했습니다!', 'good');
       }
       return;
@@ -634,8 +731,15 @@
       <div class="led-row"><span>누적 당직 수당</span><b>₩ ${S.score.toLocaleString()}</b></div>
       <div class="led-row"><span>병원 위험도</span><b>${S.risk}%</b></div>
       <div class="led-row"><span>신규 해금 괴담·증거</span><b>${S.dayLog.newLore.length}종 / ${S.dayLog.newEvidence.length}건</b></div>`;
-    $('#settle-total').textContent = unlockMsg || (d.id >= D.days.length ? '모든 당직 근무가 완료되었습니다.' : '다음 야간 당직으로 이동할 수 있습니다.');
-    $('#btn-next-day').textContent = d.id >= D.days.length ? '최종 결말 확인' : '다음 날 밤으로';
+    const isLast = S.dayIdx + 1 >= D.days.length;
+    settleIsLast = isLast;
+    settleTransitioning = false;
+    $('#settle-total').textContent = unlockMsg || (isLast ? '모든 당직 근무가 완료되었습니다.' : '다음 야간 당직으로 이동할 수 있습니다.');
+    const nextBtn = $('#btn-next-day');
+    if (nextBtn) {
+      nextBtn.disabled = false;
+      nextBtn.textContent = isLast ? '최종 결말 확인' : '다음 날 밤으로';
+    }
 
     renderPartnerWidget();
     show('screen-settle');
@@ -655,9 +759,15 @@
   }
 
   function nextDayOrEnding() {
+    if (settleTransitioning) return;
+    settleTransitioning = true;
     Sound.resume(); Sound.click();
+    const btn = $('#btn-next-day');
+    if (btn) btn.disabled = true;
+
     const goNext = () => {
-      if (S.dayIdx + 1 >= D.days.length) {
+      if (btn) btn.disabled = false;
+      if (settleIsLast || S.dayIdx + 1 >= D.days.length) {
         triggerEnding();
       } else {
         S.dayIdx++;
@@ -667,28 +777,35 @@
       }
     };
 
-    // 정산 화면에서만 AdSense adBreak 지연 로딩 (실패/미승인 시 즉시 진행)
-    if (!window.__adScriptLoaded) {
-      window.__adScriptLoaded = true;
-      window.adsbygoogle = window.adsbygoogle || [];
-      window.adBreak = window.adConfig = function (o) { window.adsbygoogle.push(o); };
-      const s = document.createElement('script');
-      s.async = true;
-      s.crossOrigin = 'anonymous';
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3321070604000141';
-      document.head.appendChild(s);
-    }
-    if (typeof window.adBreak !== 'function') return goNext();
+    // SPA 내 전역 AdSense Auto Ads(앵커/전면) 누수 및 2일차 CCTV 판정 버튼 가림을 막기 위해
+    // 전면 광고 스크립트 주입은 비활성화한다.
+    const allowAd = ENABLE_SETTLE_INTERSTITIAL || !!window.__TEST_AD_BREAK__;
+    if (!allowAd || typeof window.adBreak !== 'function') return goNext();
+
     let done = false;
+    let adStarted = false;
+    let adClosed = false;
     const finish = () => { if (!done) { done = true; goNext(); } };
-    const timer = setTimeout(finish, 1800);
+    const preTimer = setTimeout(() => { if (!adStarted) finish(); }, 1800);
+    const postSafety = setTimeout(() => { finish(); }, 12000);
     try {
       window.adBreak({
         type: 'next',
         name: 'nighthospital_day_settle',
-        adBreakDone: () => { clearTimeout(timer); finish(); }
+        beforeAd: () => { adStarted = true; clearTimeout(preTimer); },
+        afterAd: () => { adClosed = true; setTimeout(() => { clearTimeout(postSafety); finish(); }, 50); },
+        adBreakDone: () => {
+          clearTimeout(preTimer);
+          clearTimeout(postSafety);
+          if (!adStarted || adClosed) finish();
+          else setTimeout(finish, 0);
+        }
       });
-    } catch (e) { clearTimeout(timer); finish(); }
+    } catch (e) {
+      clearTimeout(preTimer);
+      clearTimeout(postSafety);
+      finish();
+    }
   }
 
   /* ---------------- 10종 멀티 엔딩 판정 ---------------- */
