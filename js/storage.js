@@ -42,7 +42,12 @@ window.Store = (() => {
       noShake: false,
       largeText: false,
       lowSpec: false,
-      cctvNoise: 0.7
+      cctvNoise: 0.7,
+      visitorAnim: 'normal',
+      sceneFx: 'normal',
+      typeSpeed: 'normal',
+      ambientSfxVolume: 0.8,
+      fastMode: false
     },
     plays: 0
   });

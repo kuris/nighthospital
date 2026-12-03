@@ -1,0 +1,221 @@
+/* =========================================================
+ *  NIGHT SERIES 공통 방문객 등장·공간 미세 연출 CSS
+ *  - transform / opacity 중심 GPU 친화 애니메이션
+ *  - prefers-reduced-motion 및 사용자 설정(끄기/간소화) 지원
+ * ========================================================= */
+
+.scene {
+  position: relative;
+}
+
+/* 창구 뒤 그림자 레이어 (SHADOW / 환경 그림자용) */
+.scene-shadow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(ellipse 36% 78% at 50% 62%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 48%, transparent 72%);
+  transform: translateX(-18px) scale(0.95);
+  transition: opacity 0.28s ease, transform 0.38s ease;
+}
+.scene-shadow-layer.active {
+  opacity: 0.9;
+  transform: translateX(0) scale(1);
+}
+.scene-shadow-layer.passing {
+  animation: corridorShadowPass 2.4s ease-in-out forwards;
+}
+
+@keyframes corridorShadowPass {
+  0% { opacity: 0; transform: translateX(-48%) scale(0.92); }
+  35% { opacity: 0.42; transform: translateX(-6%) scale(0.96); }
+  70% { opacity: 0.36; transform: translateX(18%) scale(0.96); }
+  100% { opacity: 0; transform: translateX(52%) scale(0.92); }
+}
+
+/* 창구 유리 미세 빛 반사 */
+.scene-glass-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(226, 248, 255, 0.08) 49%, transparent 62%);
+}
+.scene-glass-glint.active {
+  animation: glassGlintSweep 2.6s ease-out forwards;
+}
+@keyframes glassGlintSweep {
+  0% { opacity: 0; transform: translateX(-30%); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(35%); }
+}
+
+/* 접근 상태 안내 배지 (판정 잠금 중 표시) */
+.scene-approach-status {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 6;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(6, 14, 18, 0.84);
+  border: 1px solid rgba(148, 198, 208, 0.28);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.scene-approach-status.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 미세한 공간 공포 왜곡 (주요 공포 이벤트 전용, 강한 점멸 금지) */
+.scene.horror-glitch .portrait-wrap img {
+  animation: subtlePortraitGlitch 0.34s steps(2, end) 1;
+}
+@keyframes subtlePortraitGlitch {
+  0% { transform: translate(0, 0); filter: contrast(1.05); }
+  35% { transform: translate(-3px, 1px) scale(1.01); filter: contrast(1.22) saturate(0.6); }
+  70% { transform: translate(2px, -1px); filter: contrast(1.12); }
+  100% { transform: translate(0, 0); filter: none; }
+}
+
+/* 방문객 초상화 등장 / 대기 / 퇴장 */
+.portrait-wrap {
+  will-change: transform, opacity;
+  z-index: 2;
+}
+.portrait-wrap.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portrait-wrap.anim-enter-normal {
+  animation: vEnterNormal 0.42s cubic-bezier(0.22, 0.8, 0.32, 1) forwards;
+}
+.portrait-wrap.anim-enter-hurried {
+  animation: vEnterHurried 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+.portrait-wrap.anim-enter-weak {
+  animation: vEnterWeak 0.58s ease-out forwards;
+}
+.portrait-wrap.anim-enter-silent {
+  animation: vEnterSilent 0.38s ease-in forwards;
+}
+.portrait-wrap.anim-enter-shadow {
+  animation: vEnterShadow 0.48s ease-out forwards;
+}
+.portrait-wrap.anim-enter-sudden {
+  animation: vEnterSudden 0.14s ease-out forwards;
+}
+
+.portrait-wrap.anim-idle-breathe {
+  animation: vIdleBreathe 4.8s ease-in-out infinite;
+}
+
+.portrait-wrap.anim-exit-normal {
+  animation: vExitNormal 0.28s ease-in forwards;
+}
+.portrait-wrap.anim-exit-hurried {
+  animation: vExitHurried 0.2s ease-in forwards;
+}
+.portrait-wrap.anim-exit-vanish {
+  animation: vExitVanish 0.22s ease-out forwards;
+}
+
+@keyframes vEnterNormal {
+  0% { opacity: 0; transform: translateX(-14px) scale(0.95); filter: brightness(0.65); }
+  100% { opacity: 1; transform: translateX(0) scale(1); filter: brightness(1); }
+}
+@keyframes vEnterHurried {
+  0% { opacity: 0; transform: translateX(-22px) scale(0.94); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes vEnterWeak {
+  0% { opacity: 0; transform: translateY(6px) scale(0.94); filter: brightness(0.6); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
+}
+@keyframes vEnterSilent {
+  0% { opacity: 0; transform: scale(0.98); filter: brightness(0.5); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+@keyframes vEnterShadow {
+  0% { opacity: 0; transform: scale(0.96); filter: brightness(0.25) contrast(1.2); }
+  55% { opacity: 0.7; transform: scale(0.99); filter: brightness(0.55); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+@keyframes vEnterSudden {
+  0% { opacity: 0; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vIdleBreathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-1.5px) scaleY(1.007); }
+}
+
+@keyframes vExitNormal {
+  0% { opacity: 1; transform: translateX(0) scale(1); }
+  100% { opacity: 0; transform: translateX(16px) scale(0.96); }
+}
+@keyframes vExitHurried {
+  0% { opacity: 1; transform: translateX(0) scale(1); }
+  100% { opacity: 0; transform: translateX(24px) scale(0.94); }
+}
+@keyframes vExitVanish {
+  0% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  100% { opacity: 0; transform: scale(0.98); filter: brightness(0.3); }
+}
+
+/* 서류 제출 슬라이드 인 (종료 후 위치/크기 불변) */
+.doc-card.doc-slide-in {
+  animation: docSlideSubmit 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes docSlideSubmit {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 판정 시 짧은 도장/단말 확인 반응 */
+.desk-surface.judge-pulse {
+  animation: deskJudgePulse 0.28s ease-out;
+}
+@keyframes deskJudgePulse {
+  0% { box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.65); }
+  50% { box-shadow: inset 0 0 36px rgba(94, 234, 212, 0.16); }
+  100% { box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.65); }
+}
+
+/* 사용자 설정: 애니메이션 끄기 / 간소화 / prefers-reduced-motion */
+#app.anim-off .portrait-wrap,
+#app.anim-off .doc-card.doc-slide-in,
+#app.anim-off .scene-shadow-layer,
+#app.anim-off .scene-glass-glint,
+#app.anim-off .desk-surface.judge-pulse {
+  animation: none !important;
+  transition: none !important;
+}
+
+#app.anim-simple .portrait-wrap.anim-idle-breathe,
+#app.anim-simple .scene-shadow-layer.passing,
+#app.anim-simple .scene-glass-glint.active {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-wrap,
+  .doc-card.doc-slide-in,
+  .scene-shadow-layer,
+  .scene-glass-glint,
+  .desk-surface.judge-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}

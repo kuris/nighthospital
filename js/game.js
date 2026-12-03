@@ -119,6 +119,15 @@
     document.body.classList.toggle('no-shake', !!st.noShake);
     document.body.classList.toggle('large-text', !!st.largeText);
     document.body.classList.toggle('low-spec', !!st.lowSpec);
+    const app = $('#app');
+    if (app) {
+      const animOff = st.fastMode || st.visitorAnim === 'off';
+      const animSimple = !animOff && (st.visitorAnim === 'simple' || !!st.lowSpec);
+      app.classList.toggle('anim-off', animOff);
+      app.classList.toggle('anim-simple', animSimple);
+    }
+    if (window.AmbientSfx) AmbientSfx.setVolume(st.ambientSfxVolume ?? 0.8);
+    if (window.SceneEffects) SceneEffects.setLevel(st.sceneFx || 'normal');
   }
   function syncSoundButtons() {
     const m = Sound.muted;
@@ -316,6 +325,8 @@
     MedTools.resetForDay();
     Sound.stopTitleAmbient();
     Sound.startAmbient(d.id);
+    if (window.VisitorAnim) VisitorAnim.cancel();
+    if (window.SceneEffects) SceneEffects.start(d.hospital, Store.getSettings().sceneFx || 'normal');
 
     // 의료기관별 탭 표시 제어
     const tabXray = $('[data-mode="xray"]');
@@ -366,10 +377,15 @@
       return;
     }
     const v = d.visitors[S.visitorIdx];
-    cur = { v, asked: new Set(), decided: false, ready: false, checked: false };
+    const presets = window.ANIMATION_PRESETS;
+    const pattern = presets ? presets.pickPattern(v, d, S.visitorIdx) : null;
+    const hesitationAction = presets ? presets.pickHesitationAction(v, d) : '';
+    cur = { v, pattern, asked: new Set(), decided: false, ready: false, checked: false };
     lockStamps(true);
     $('#speech-name').textContent = '당직 창구';
     $('#speech-text').textContent = '방문객이 다가오는 중…';
+    $('#question-list').innerHTML = '';
+    Object.keys(docs).forEach(k => { docs[k]?.remove(); delete docs[k]; });
     mirrorActive = false;
     $('#btn-mirror')?.classList.remove('active');
     $('#scene')?.classList.remove('mirror-on');
@@ -383,31 +399,62 @@
       S.dayLog.newChars.push(v.charId);
     }
 
-    // 초상화 렌더
-    const pHuman = await portraitHTML(v, null);
-    if (!cur || cur.v.id !== v.id) return;
-    $('#portrait-human').innerHTML = pHuman.html;
-    const pTrue = await portraitHTML(v, v.form || (v.anomaly ? 'anomaly' : null));
-    if (!cur || cur.v.id !== v.id) return;
-    $('#portrait-true').innerHTML = pTrue.html;
+    const triggerEventsAndUnlock = () => {
+      if (!cur || cur.v.id !== v.id || cur.decided) return;
+      renderQuestions();
+      const activeTab = $('.con-tab.active')?.dataset.mode;
+      if (activeTab === 'xray') MedTools.renderXray(v, d.hospital);
 
-    say(v.title || v.name, v.lines || ['...']);
-    renderQuestions();
-    renderDeskDocs(v);
+      const vNum = S.visitorIdx + 1;
+      (d.cctvAnomalies || []).filter(a => a.triggerAtVisitor === vNum).forEach(a => CCTV.triggerAnomaly(a));
+      (d.phoneEvents || []).filter(p => p.triggerAtVisitor === vNum).forEach(p => Comms.incomingCall(p));
+      (d.paEvents || []).filter(p => p.triggerAtVisitor === vNum).forEach(p => Comms.incomingPA(p));
+      (d.callbellEvents || []).filter(b => b.triggerAtVisitor === vNum).forEach(b => Comms.incomingBell(b));
 
-    // 현재 열려있는 의료 도구 갱신
-    const activeTab = $('.con-tab.active')?.dataset.mode;
-    if (activeTab === 'xray') MedTools.renderXray(v, d.hospital);
+      cur.ready = true;
+      lockStamps(false);
+    };
 
-    // 일차별 CCTV / 전화 / 방송 / 호출벨 이벤트 트리거
-    const vNum = S.visitorIdx + 1;
-    (d.cctvAnomalies || []).filter(a => a.triggerAtVisitor === vNum).forEach(a => CCTV.triggerAnomaly(a));
-    (d.phoneEvents || []).filter(p => p.triggerAtVisitor === vNum).forEach(p => Comms.incomingCall(p));
-    (d.paEvents || []).filter(p => p.triggerAtVisitor === vNum).forEach(p => Comms.incomingPA(p));
-    (d.callbellEvents || []).filter(b => b.triggerAtVisitor === vNum).forEach(b => Comms.incomingBell(b));
-
-    cur.ready = true;
-    lockStamps(false);
+    if (window.VisitorAnim) {
+      await VisitorAnim.playEntrance({
+        visitor: v,
+        dayData: d,
+        index: S.visitorIdx,
+        hospitalId: d.hospital,
+        pattern,
+        hesitationAction,
+        isStatic: !!(v.anomaly && v.form === 'shadow'),
+        settings: Store.getSettings(),
+        onRenderPortrait: async () => {
+          const pHuman = await portraitHTML(v, null);
+          if (!cur || cur.v.id !== v.id) return;
+          $('#portrait-human').innerHTML = pHuman.html;
+          const pTrue = await portraitHTML(v, v.form || (v.anomaly ? 'anomaly' : null));
+          if (!cur || cur.v.id !== v.id) return;
+          $('#portrait-true').innerHTML = pTrue.html;
+        },
+        onShowDialogue: () => {
+          if (!cur || cur.v.id !== v.id) return;
+          say(v.title || v.name, v.lines || ['...']);
+          if (v.voice && window.Voice) Voice.play(v.id, v.voice, { priority: 2 });
+        },
+        onRenderDocs: animateSlide => {
+          if (!cur || cur.v.id !== v.id) return;
+          renderDeskDocs(v, animateSlide);
+        },
+        onReady: triggerEventsAndUnlock
+      });
+    } else {
+      const pHuman = await portraitHTML(v, null);
+      if (!cur || cur.v.id !== v.id) return;
+      $('#portrait-human').innerHTML = pHuman.html;
+      const pTrue = await portraitHTML(v, v.form || (v.anomaly ? 'anomaly' : null));
+      if (!cur || cur.v.id !== v.id) return;
+      $('#portrait-true').innerHTML = pTrue.html;
+      say(v.title || v.name, v.lines || ['...']);
+      renderDeskDocs(v, false);
+      triggerEventsAndUnlock();
+    }
   }
 
   function applyDeskLayout(surf) {
@@ -435,7 +482,7 @@
     }
   }
 
-  function renderDeskDocs(v) {
+  function renderDeskDocs(v, animateSlide = false) {
     const surf = $('#desk-surface');
     const tabs = $('#desk-tabs');
     if (!surf || !tabs) return;
@@ -454,8 +501,9 @@
       docDefs.map((dd, i) => `<button class="desk-tab ${i === 0 ? 'active' : ''}" data-doc="${dd.id}" type="button">${dd.label}</button>`).join('');
 
     docDefs.forEach((dd, i) => {
-      const node = el('div', 'doc-card school-paper', dd.html);
+      const node = el('div', 'doc-card school-paper' + (animateSlide ? ' doc-slide-in' : ''), dd.html);
       node.id = dd.id;
+      if (animateSlide) node.style.animationDelay = `${i * 55}ms`;
       node.style.zIndex = String(++zTop);
       makeDraggable(node);
       surf.appendChild(node);
@@ -573,7 +621,15 @@
     if (txt == null) return;
     clearInterval(typeTimer);
     const box = $('#speech-text');
-    fullText = txt; box.textContent = ''; typing = true;
+    fullText = txt;
+    const st = Store.getSettings();
+    const speedMode = st.fastMode ? 'instant' : (st.typeSpeed || 'normal');
+    if (speedMode === 'instant') {
+      finishTyping();
+      return;
+    }
+    const stepMs = speedMode === 'fast' ? 9 : 18;
+    box.textContent = ''; typing = true;
     $('#speech').classList.remove('has-more');
     let i = 0;
     typeTimer = setInterval(() => {
@@ -581,7 +637,7 @@
       box.textContent = fullText.slice(0, i);
       if (i % 3 === 0) Sound.voiceBlip(cur && cur.v);
       if (i >= fullText.length) finishTyping();
-    }, 18);
+    }, stepMs);
   }
   function finishTyping() {
     clearInterval(typeTimer); typing = false;
@@ -702,7 +758,18 @@
 
     Store.setSave(S);
     updateTopbar();
-    await wait(750);
+    const surf = $('#desk-surface');
+    if (surf) {
+      surf.classList.remove('judge-pulse');
+      void surf.offsetWidth;
+      surf.classList.add('judge-pulse');
+    }
+    if (window.AmbientSfx) AmbientSfx.playTerminalCheck(day().hospital);
+    const st = Store.getSettings();
+    await wait(st.fastMode ? 120 : 520);
+    if (window.VisitorAnim) {
+      await VisitorAnim.playExit({ pattern: cur.pattern, hospitalId: day().hospital, settings: st });
+    }
     S.visitorIdx++;
     loadVisitor();
   }
@@ -710,6 +777,8 @@
   /* ---------------- 일차 종료 & 정산 & 광고 ---------------- */
   function finishDay() {
     Sound.stopAmbient();
+    if (window.VisitorAnim) VisitorAnim.cancel();
+    if (window.SceneEffects) SceneEffects.stop();
     const d = day();
     Store.markDayCompleted(d.id);
 
@@ -926,7 +995,30 @@
         <div class="sound-row"><label>🔊 전체 음량</label><input type="range" id="m-vol" min="0" max="100" value="${Math.round(Sound.volume * 100)}"></div>
         <div class="sound-row"><label>🎵 BGM 음량</label><input type="range" id="m-bgm" min="0" max="100" value="${Math.round((st.bgmVolume ?? 0.85) * 100)}"></div>
         <div class="sound-row"><label>🔔 효과음 음량</label><input type="range" id="m-sfx" min="0" max="100" value="${Math.round((st.sfxVolume ?? 0.85) * 100)}"></div>
+        <div class="sound-row"><label>🚪 환경 효과음 음량</label><input type="range" id="m-ambsfx" min="0" max="100" value="${Math.round((st.ambientSfxVolume ?? 0.8) * 100)}"></div>
         <div class="sound-row"><label>🎙 음성 음량</label><input type="range" id="m-voice" min="0" max="100" value="${Math.round((st.voiceVolume ?? 0.9) * 100)}"></div>
+        <div class="sound-row"><label>🚶 방문객 애니메이션</label>
+          <select id="opt-vanim">
+            <option value="off" ${st.visitorAnim === 'off' ? 'selected' : ''}>끄기</option>
+            <option value="simple" ${st.visitorAnim === 'simple' ? 'selected' : ''}>간소화</option>
+            <option value="normal" ${!st.visitorAnim || st.visitorAnim === 'normal' ? 'selected' : ''}>기본</option>
+          </select>
+        </div>
+        <div class="sound-row"><label>🏥 환경 연출</label>
+          <select id="opt-scenefx">
+            <option value="off" ${st.sceneFx === 'off' ? 'selected' : ''}>끄기</option>
+            <option value="normal" ${!st.sceneFx || st.sceneFx === 'normal' ? 'selected' : ''}>기본</option>
+            <option value="enhanced" ${st.sceneFx === 'enhanced' ? 'selected' : ''}>강화</option>
+          </select>
+        </div>
+        <div class="sound-row"><label>⌨ 대사 타이핑 효과</label>
+          <select id="opt-typespeed">
+            <option value="instant" ${st.typeSpeed === 'instant' ? 'selected' : ''}>즉시 표시</option>
+            <option value="fast" ${st.typeSpeed === 'fast' ? 'selected' : ''}>빠르게</option>
+            <option value="normal" ${!st.typeSpeed || st.typeSpeed === 'normal' ? 'selected' : ''}>기본</option>
+          </select>
+        </div>
+        <div class="sound-row"><label><input type="checkbox" id="opt-fastmode" ${st.fastMode ? 'checked' : ''}> 빠른 진행 모드 (등장 연출 생략)</label></div>
         <div class="sound-row"><label><input type="checkbox" id="opt-voice" ${st.voiceEnabled !== false ? 'checked' : ''}> 선택적 AI 음성 연출</label></div>
         <div class="sound-row"><label><input type="checkbox" id="opt-flicker" ${st.noFlicker ? 'checked' : ''}> 화면 깜빡임 비활성화</label></div>
         <div class="sound-row"><label><input type="checkbox" id="opt-shake" ${st.noShake ? 'checked' : ''}> 화면 흔들림 비활성화</label></div>
@@ -940,7 +1032,12 @@
     $('#m-vol').oninput = e => { const v = Number(e.target.value) / 100; Sound.setVolume(v); Store.setSettings({ volume: v }); };
     $('#m-bgm').oninput = e => { const v = Number(e.target.value) / 100; Sound.setBgmVolume(v); Store.setSettings({ bgmVolume: v }); };
     $('#m-sfx').oninput = e => { const v = Number(e.target.value) / 100; Sound.setSfxVolume(v); Store.setSettings({ sfxVolume: v }); };
+    $('#m-ambsfx').oninput = e => { const v = Number(e.target.value) / 100; if (window.AmbientSfx) AmbientSfx.setVolume(v); Store.setSettings({ ambientSfxVolume: v }); };
     $('#m-voice').oninput = e => { const v = Number(e.target.value) / 100; Voice.setVolume(v); Store.setSettings({ voiceVolume: v }); };
+    $('#opt-vanim').onchange = e => { Store.setSettings({ visitorAnim: e.target.value }); applyAccessibility(); };
+    $('#opt-scenefx').onchange = e => { Store.setSettings({ sceneFx: e.target.value }); applyAccessibility(); };
+    $('#opt-typespeed').onchange = e => { Store.setSettings({ typeSpeed: e.target.value }); };
+    $('#opt-fastmode').onchange = e => { Store.setSettings({ fastMode: e.target.checked }); applyAccessibility(); };
     $('#opt-voice').onchange = e => { Voice.setEnabled(e.target.checked); Store.setSettings({ voiceEnabled: e.target.checked }); };
     $('#opt-flicker').onchange = e => { Store.setSettings({ noFlicker: e.target.checked }); applyAccessibility(); };
     $('#opt-shake').onchange = e => { Store.setSettings({ noShake: e.target.checked }); applyAccessibility(); };
@@ -952,7 +1049,7 @@
     };
     $('#m-reset').onclick = () => {
       if (confirm('모든 진행 상황, 도감, 엔딩 기록을 초기화할까요?')) {
-        Store.resetAll(); closeModal(); Sound.stopAmbient(); refreshTitle(); show('screen-title'); toast('초기화 완료');
+        Store.resetAll(); closeModal(); Sound.stopAmbient(); if (window.VisitorAnim) VisitorAnim.cancel(); if (window.SceneEffects) SceneEffects.stop(); refreshTitle(); show('screen-title'); toast('초기화 완료');
       }
     };
   }
@@ -968,6 +1065,13 @@
         <li><a href="https://please.chatgpts.kr/" target="_blank" rel="noopener">야간 검문소: 전설의 고향 (please.chatgpts.kr)</a></li>
         <li><a href="https://nightschool.chatgpts.kr/" target="_blank" rel="noopener">야간 당직실: NIGHT SCHOOL (nightschool.chatgpts.kr)</a></li>
         <li><b>심야 병동: NIGHT HOSPITAL (hospital.chatgpts.kr)</b></li>
+      </ul>
+      <hr>
+      <h3>🔊 오픈소스 효과음 라이선스</h3>
+      <ul style="font-size:.82rem;opacity:.88">
+        <li>Gravity Sound — Footsteps / Door Handle (CC BY 4.0, Wikimedia Commons)</li>
+        <li>Asud / stephan / leonmire — Door Knock, Squeaky Door, Auto Door, DTMF, Busy Signal (CC0 / Public Domain, Wikimedia Commons)</li>
+        <li>Wikimedia Commons — Telephone Ring, Line Noise, UK Ringback Tone (CC BY-SA 3.0 / CC BY 4.0 / Public Domain)</li>
       </ul>`);
   }
 
@@ -1085,8 +1189,8 @@
 
     document.addEventListener('click', e => {
       if (e.target.id === 'p-resume') closeModal();
-      if (e.target.id === 'p-hospitals') { closeModal(); Sound.stopAmbient(); openHospitalsScreen(); }
-      if (e.target.id === 'p-title') { closeModal(); Sound.stopAmbient(); show('screen-title'); refreshTitle(); }
+      if (e.target.id === 'p-hospitals') { closeModal(); Sound.stopAmbient(); if (window.VisitorAnim) VisitorAnim.cancel(); if (window.SceneEffects) SceneEffects.stop(); openHospitalsScreen(); }
+      if (e.target.id === 'p-title') { closeModal(); Sound.stopAmbient(); if (window.VisitorAnim) VisitorAnim.cancel(); if (window.SceneEffects) SceneEffects.stop(); show('screen-title'); refreshTitle(); }
     });
 
     $('#speech')?.addEventListener('click', () => {

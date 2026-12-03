@@ -18,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;700;900&family=Song+Myung&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/night-series.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/visitor-animation.css">
   <meta name="google-adsense-account" content="ca-pub-3321070604000141">
 </head>
 <body>
@@ -152,13 +153,16 @@
             <div class="hallway-perspective"></div>
             <div class="fluorescent-tube"></div>
           </div>
+          <div class="scene-shadow-layer" id="scene-shadow-layer"></div>
           <div class="portrait-wrap" id="portrait-human"></div>
           <div class="reveal" id="reveal">
             <div class="reveal-bg"></div>
             <div class="portrait-wrap" id="portrait-true"></div>
           </div>
           <div class="lens" id="lens"><span class="lens-caption" id="lens-caption"></span></div>
+          <div class="scene-glass-glint" id="scene-glass-glint"></div>
           <div class="fluorescent-overlay"></div>
+          <div class="scene-approach-status" id="scene-approach-status" aria-live="polite"></div>
         </div>
 
         <div class="speech school-paper" id="speech">
@@ -326,7 +330,9 @@
 <script src="data/days_phase2.js"></script>
 <script src="data/days_phase3.js"></script>
 <script src="js/scenarios.js"></script>
+<script src="data/animation-presets.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/ambient-sfx.js"></script>
 <script src="js/voice.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/portraits.js"></script>
@@ -334,6 +340,8 @@
 <script src="js/cctv.js"></script>
 <script src="js/phone.js"></script>
 <script src="js/medtools.js"></script>
+<script src="js/visitor-animation.js"></script>
+<script src="js/scene-effects.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>
